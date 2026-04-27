@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Teams Management | Census Portal</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='Admin/teams.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='sidebar.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='add_team.css') }}">
+</head>
+<body class="teams-page">
+  <div class="container">
+
+    <!-- Include Sidebar -->
+    {% include 'sidebar.html' %}
+
+    <!-- Main Content -->
+    <div class="main">
+      <main class="main-content">
+
+        <!-- Header -->
+        <div class="header">
+          <div>
+            <h2>Teams Management</h2>
+            <p>Manage teams and assign staff members</p>
+          </div>
+
+          <!-- Redirect to Create Team Page -->
+          <a href="{{ url_for('create_team') }}" class="add-team-btn">+ Add New Team</a>
+        </div>
+
+<!-- Stats -->
+<div class="stats-container">
+  <div class="stat-box red">
+    <h3>Total Teams</h3>
+    <p>{{ stats.total_teams }}</p>
+  </div>
+  <!-- Removed Active Teams box -->
+  <div class="stat-box blue">
+    <h3>Total Members</h3>
+    <p>{{ stats.total_members }}</p>
+  </div>
+</div>
+
+        <!-- Teams List -->
+        <div class="teams-grid">
+          {% for team in teams %}
+          <div class="team-card">
+            <div class="team-header">
+              <div class="team-info">
+                <div class="team-icon">👥</div>
+                <div>
+                  <h3>{{ team.team_name }}</h3>
+                  <p>Members: {{ team.members_count }}</p>
+                </div>
+              </div>
+              <!-- Link to Edit Team -->
+              <a href="{{ url_for('edit_team', team_id=team.id) }}" class="more-btn">⋮</a>
+            </div>
+
+            <div class="team-stats">
+              <div class="stat-row">
+                <span>Team Lead</span>
+                <span>{{ team.leader_name }}</span>
+              </div>
+              <div class="stat-row">
+                <span>Members</span>
+                <span>{{ team.members_count }}</span>
+              </div>
+            </div>
+
+            <div class="team-actions">
+  <a href="{{ url_for('edit_team', team_id=team.id) }}" class="action-btn">Assign Staff</a>
+  <form action="{{ url_for('delete_team', team_id=team.id) }}" method="POST" onsubmit="return confirm('Delete this team?');">
+    <button type="submit" class="delete-btn">Delete</button>
+</form>
+</div>
+
+          </div>
+          {% endfor %}
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- JavaScript for Show/Hide Form -->
+  <script>
+    const openBtn = document.getElementById("openAddTeam");
+    const closeBtn = document.getElementById("closeAddTeam");
+    const formBox = document.getElementById("addTeamForm");
+
+    openBtn.onclick = () => formBox.style.display = "block";
+    closeBtn.onclick = () => formBox.style.display = "none";
+  </script>
+
+</body>
+</html>

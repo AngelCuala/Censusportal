@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Verify OTP | Admin</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='auth.css') }}">
+</head>
+<body>
+  <div class="auth-container">
+    <h1>Verify Your Identity</h1>
+    <p>We've sent a 6-digit verification code to <strong>{{ email }}</strong></p>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, msg in messages %}
+          <div class="flash {{ category }}">{{ msg }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <form action="{{ url_for('verify_admin_otp') }}" method="POST" class="auth-form" autocomplete="off" novalidate>
+      <label for="otp">Enter OTP Code</label>
+      <input
+        id="otp"
+        type="text"
+        name="otp"
+        placeholder="000000"
+        maxlength="6"
+        pattern="\d{6}"
+        inputmode="numeric"
+        autocomplete="one-time-code"
+        required
+      >
+
+      <!-- Verify button: primary -->
+      <button type="submit" class="btn-primary" aria-label="Verify one time password">
+        <!-- optional check icon -->
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false" style="margin-right:8px;vertical-align:middle;">
+          <path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        Verify &amp; Continue
+      </button>
+    </form>
+
+    <div class="text-center" style="margin-top:18px;">
+      <p class="text-slate-600 mb-2">Didn't receive the code?</p>
+
+      <form action="{{ url_for('verify_admin_otp') }}" method="POST" class="resend-form" style="display:inline;">
+        <input type="hidden" name="resend" value="true">
+        <!-- Resend button: secondary -->
+        <button type="submit" class="btn-secondary" aria-label="Resend one time password">
+          <!-- optional refresh icon -->
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false" style="margin-right:6px;vertical-align:middle;">
+            <path d="M21 12a9 9 0 10-3.2 6.8L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M21 3v6h-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          Resend OTP
+        </button>
+      </form>
+    </div>
+  </div>
+</body>
+</html>

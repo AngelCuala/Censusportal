@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>{% if form_data %}Edit: {{ form_data.title }}{% else %}Create New Form{% endif %} | Census Portal</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style_dashboard.css') }}">
+  <style>
+    /* same styling as create_form_staff */
+    :root { --card-bg: #fff; --page-bg:#f8f8f8; --accent:#1a73e8; }
+    body { margin:0; font-family: Arial, Helvetica, sans-serif; background: var(--page-bg); }
+    .dashboard-container { display:flex; min-height:100vh; }
+    aside.sidebar { width:220px; background:#222; color:#fff; padding:20px; box-sizing:border-box; }
+    aside.sidebar h3 { margin:10px 0; }
+    .main-content { flex:1; padding:28px; box-sizing:border-box; }
+    .form-builder-container { max-width:940px; margin:0 auto; background:var(--card-bg); border-radius:10px; padding:22px; box-shadow:0 6px 20px rgba(0,0,0,0.08); }
+    .top-row { display:flex; gap:12px; align-items:center; justify-content:space-between; }
+    #formTitle { font-size:20px; width:100%; padding:10px; border:none; outline:none; background:transparent; font-weight:700; }
+    #formDescription { width:100%; padding:8px; border:none; outline:none; color:#555; margin-top:6px; }
+    .question-list { margin-top:18px; }
+    .question-card { border:1px solid #e6e6e6; border-radius:8px; padding:12px 14px; margin-bottom:12px; background:#fff; position:relative; }
+    .q-header { display:flex; gap:8px; align-items:center; }
+    .q-input { font-size:16px; border:none; outline:none; width:70%; }
+    .q-type { margin-left:auto; }
+    .question-actions { position:relative; right:10px; top:8px; display:flex; gap:8px; }
+    .small-btn { background:transparent; border:1px solid #ddd; padding:4px 8px; border-radius:6px; cursor:pointer; }
+    .primary { background:var(--accent); color:#fff; border:none; padding:10px 16px; border-radius:8px; cursor:pointer; }
+    .muted { color:#666; font-size:14px; }
+    .option-row { display:flex; gap:8px; align-items:center; margin-top:8px; }
+    .option-row input[type="text"] { flex:1; padding:6px; border:1px solid #e6e6e6; border-radius:6px; }
+    .add-option { color:var(--accent); cursor:pointer; margin-top:8px; display:inline-block; }
+    .controls { display:flex; gap:10px; align-items:center; margin-top:18px; justify-content:flex-end; }
+    .inline-link { color:var(--accent); cursor:pointer; text-decoration:underline; background:none; border:none; padding:0; }
+    .required-toggle { margin-left:8px; }
+    @media (max-width:900px){ .sidebar{display:none} .form-builder-container{margin:16px;} }
+  </style>
+</head>
+<body>
+<div class="dashboard-container">
+  <aside class="sidebar">
+    <img src="{{ url_for('static', filename='logo.png') }}" alt="logo" style="width:80px;">
+    <h3>Census Portal</h3>
+    <nav>
+      <a href="{{ url_for('dashboard_staff') }}" style="color:#fff;display:block;margin:8px 0;">Dashboard</a>
+      <a href="{{ url_for('teams_staff') }}" style="color:#fff;display:block;margin:8px 0;">Teams</a>
+      <a href="{{ url_for('form_builder_staff') }}" style="color:#fff;display:block;margin:8px 0;">Form Builder</a>
+      <a href="{{ url_for('logout') }}" style="color:#fff;display:block;margin:8px 0;">Log Out</a>
+    </nav>
+  </aside>
+
+  <main class="main-content">
+    <div class="form-builder-container" role="main">
+      <div class="top-row">
+        <div style="flex:1">
+          <input id="formTitle" placeholder="Untitled form" />
+          <input id="formDescription" placeholder="Form description" />
+        </div>
+        <div class="muted" style="text-align:right">
+          <div id="statusText">All changes saved</div>
+          <div style="margin-top:6px" class="muted">Created by: {{ session.get('user') or '' }}</div>
+        </div>
+      </div>
+
+      <div class="question-list" id="questionList" aria-live="polite"></div>
+
+      <div class="controls" style="margin-top:16px; justify-content:space-between; align-items:center;">
+        <button class="small-btn" id="addQuestionBtn">+ Add question</button>
+         <div>
+        <button class="small-btn" id="saveDraftBtn">Save draft</button>
+        <button class="primary" id="createBtn">Save / Publish</button>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- SAFE FORM DATA JS -->
+<script>
+const formData = JSON.parse('{{ form_data|tojson if form_data is defined else "{}" | safe }}');
+
+let questionCounter = 0;
+let savePending = false;
+const questionList = document.getElementById('questionList');
+const formTitle = document.getElementById('formTitle');
+const formDescription = document.getElementById('formDescription');
+const statusText = document.getElementById('statusText');
+
+document.getElementById('addQuestionBtn').onclick = () => { questionList.appendChild(makeQuestionCard()); markSaved(false); };
+document.getElementById('saveDraftBtn').onclick = () => { localStorage.setItem('formDraft', JSON.stringify(collectFormData())); markSaved(true); alert('Draft saved locally.'); };
+document.getElementById('createBtn').onclick = () => finalizeForm();
+
+// ---- CORE FUNCTIONS FROM create_form_staff ----
+
+// Create a question card
+function makeQuestionCard(qData = null) {
+  questionCounter++;
+  const qid = `q-${questionCounter}`;
+  const card = document.createElement('div');
+  card.className = 'question-card';
+  card.dataset.qid = qid;
+
+  // header
+  const header = document.createElement('div');
+  header.className = 'q-header';
+
+  const qInput = document.createElement('input');
+  qInput.type = 'text';
+  qInput.className = 'q-input';
+  qInput.placeholder = 'Question title';
+  qInput.value = qData?.question_text || qData?.questionText || '';
+
+  // required checkbox
+  const requiredCheckbox = document.createElement('input');
+  requiredCheckbox.type = 'checkbox';
+  requiredCheckbox.className = 'required-toggle';
+  requiredCheckbox.checked = !!(qData?.is_required || qData?.required);
+
+  const requiredLabel = document.createElement('label');
+  requiredLabel.style.marginLeft = '8px';
+  requiredLabel.appendChild(requiredCheckbox);
+  requiredLabel.appendChild(document.createTextNode(' Required'));
+
+  // type select
+  const typeSelect = document.createElement('select');
+  typeSelect.className = 'q-type';
+  ['short','paragraph','multiple','checkbox','dropdown'].forEach(t => {
+    const o = document.createElement('option');
+    o.value = t;
+    o.textContent = (t === 'short' ? 'Short answer' :
+                     t === 'paragraph' ? 'Paragraph' :
+                     t === 'multiple' ? 'Multiple choice' :
+                     t === 'checkbox' ? 'Checkboxes' : 'Dropdown');
+    typeSelect.appendChild(o);
+  });
+  typeSelect.value = qData?.question_type || qData?.type || 'short';
+
+  header.appendChild(qInput);
+  header.appendChild(typeSelect);
+  header.appendChild(requiredLabel);
+
+  // actions
+  const actions = document.createElement('div');
+  actions.className = 'question-actions';
+  const deleteBtn = document.createElement('button');
+  deleteBtn.className = 'small-btn';
+  deleteBtn.textContent = 'Delete';
+  deleteBtn.onclick = () => { card.remove(); markSaved(false); };
+
+  const duplicateBtn = document.createElement('button');
+  duplicateBtn.className = 'small-btn';
+  duplicateBtn.textContent = 'Duplicate';
+  duplicateBtn.onclick = () => { duplicateQuestion(card); markSaved(false); };
+
+  actions.appendChild(duplicateBtn);
+  actions.appendChild(deleteBtn);
+  card.appendChild(header);
+  card.appendChild(actions);
+
+  // answer area
+  const answerArea = document.createElement('div');
+  answerArea.className = 'answer-area';
+  answerArea.style.display = 'flex';
+  answerArea.style.alignItems = 'center';
+  answerArea.style.marginTop = '10px';
+  card.appendChild(answerArea);
+
+let answerInput;
+const t = typeSelect.value;
+if (t === 'paragraph') {
+    answerInput = document.createElement('textarea');
+    answerInput.disabled = true;
+    answerInput.placeholder = 'Paragraph text';
+    answerInput.style.width = '80%';
+    answerInput.style.marginRight = '10px';
+} else {
+    answerInput = document.createElement('input');
+    answerInput.type = 'text';
+    answerInput.disabled = true;
+    answerInput.placeholder = 'Short answer text';
+    answerInput.style.width = '80%';
+    answerInput.style.marginRight = '10px';
+}
+answerArea.appendChild(answerInput);
+
+  // render answer area based on type
+  function renderAnswerArea() {
+    answerArea.innerHTML = '';
+    const t = typeSelect.value;
+    if (t === 'short') {
+      const inp = document.createElement('input'); inp.type='text'; inp.disabled=true; inp.placeholder='Short answer text'; inp.style.width='60%';
+      answerArea.appendChild(inp);
+    } else if (t === 'paragraph') {
+      const ta = document.createElement('textarea'); ta.disabled=true; ta.placeholder='Paragraph text'; ta.style.width='100%';
+      answerArea.appendChild(ta);
+    } else {
+      const opts = qData?.options || [];
+      const optionsContainer = document.createElement('div');
+      optionsContainer.className = 'options-container';
+      (Array.isArray(opts) && opts.length ? opts : ['']).forEach(opt => {
+        const row = createOptionRow(t, opt);
+        optionsContainer.appendChild(row);
+      });
+      const addOpt = document.createElement('div');
+      addOpt.className = 'add-option';
+      addOpt.textContent = '+ Add option';
+      addOpt.onclick = () => { optionsContainer.appendChild(createOptionRow(t, '')); markSaved(false); };
+      answerArea.appendChild(optionsContainer);
+      answerArea.appendChild(addOpt);
+    }
+  }
+
+  typeSelect.onchange = () => { renderAnswerArea(); markSaved(false); };
+  qInput.oninput = () => markSaved(false);
+  requiredCheckbox.onchange = () => markSaved(false);
+
+  renderAnswerArea();
+  return card;
+}
+
+// Create option row
+function createOptionRow(type, val='') {
+  const row = document.createElement('div');
+  row.className = 'option-row';
+  if (type === 'multiple' || type === 'checkbox') {
+    const sample = document.createElement('input');
+    sample.disabled = true;
+    sample.type = type === 'multiple' ? 'radio' : 'checkbox';
+    sample.style.width = '10%';
+    sample.style.marginRight = '8px';
+    row.appendChild(sample);
+  }
+  const text = document.createElement('input');
+  text.type = 'text';
+  text.placeholder = 'Option text';
+  text.value = val || '';
+  text.oninput = () => markSaved(false);
+  row.appendChild(text);
+
+  const removeBtn = document.createElement('button');
+  removeBtn.className = 'small-btn';
+  removeBtn.textContent = 'Remove';
+  removeBtn.onclick = () => { row.remove(); markSaved(false); };
+  row.appendChild(removeBtn);
+
+  return row;
+}
+
+// Duplicate question
+function duplicateQuestion(card) {
+  const qText = card.querySelector('.q-input').value;
+  const qType = card.querySelector('select').value;
+  const req = card.querySelector('.required-toggle').checked;
+  let opts = [];
+  const container = card.querySelector('.options-container');
+  if (container) opts = Array.from(container.querySelectorAll('input[type="text"]')).map(i => i.value);
+  const data = { question_text: qText, question_type: qType, is_required: req, options: opts };
+  const newCard = makeQuestionCard(data);
+  questionList.insertBefore(newCard, card.nextSibling);
+}
+
+// Mark saved/unsaved
+function markSaved(saved=true) {
+  savePending = !saved;
+  statusText.textContent = saved ? 'All changes saved' : 'Unsaved changes';
+  statusText.style.color = saved ? '#666' : '#c0392b';
+}
+
+// Collect form data
+function collectFormData() {
+  const title = formTitle.value.trim();
+  const description = formDescription.value.trim();
+  const questions = [];
+  questionList.querySelectorAll('.question-card').forEach(card => {
+    const qText = card.querySelector('.q-input').value.trim();
+    const qType = card.querySelector('select').value;
+    const required = !!card.querySelector('.required-toggle').checked;
+    const options = Array.from(card.querySelectorAll('.option-row input[type="text"]')).map(i=>i.value).filter(x=>x && x.trim()!=='');
+    questions.push({ questionText: qText, question_text: qText, type: qType, question_type: qType, is_required: required, required: required, options });
+  });
+  return { title, description, questions };
+}
+
+// Publish / save form
+function finalizeForm() {
+  const data = collectFormData();
+  if (!data.title && !confirm('Title is empty. Continue?')) return;
+
+  fetch('/form_builder_staff/save', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(data)
+  })
+  .then(async res => {
+    if (!res.ok) throw new Error(await res.text() || res.status);
+    return res.json();
+  })
+  .then(json => {
+    if (json && json.success) {
+      markSaved(true);
+      window.location.href = '/form_builder_staff';
+    } else {
+      alert('Save failed: ' + (json?.error || 'unknown'));
+    }
+  })
+  .catch(err => alert('Error saving form: ' + err.message));
+}
+
+// Load existing form
+function loadExisting(form) {
+  if (!form) return;
+  formTitle.value = form.title || '';
+  formDescription.value = form.description || '';
+  (form.questions || []).forEach(q => {
+    questionList.appendChild(makeQuestionCard({
+      question_text: q.question_text || q.questionText || '',
+      question_type: q.question_type || q.type || 'short',
+      is_required: !!(q.is_required || q.required),
+      options: q.options || []
+    }));
+  });
+  markSaved(true);
+}
+
+// Initial load
+window.addEventListener('load', () => {
+  if (formData && Object.keys(formData).length) {
+    loadExisting(formData);
+  } else {
+    questionList.appendChild(makeQuestionCard());
+  }
+
+  const draft = localStorage.getItem('formDraft');
+  if ((!formData || !Object.keys(formData).length) && draft) {
+    if (confirm('Load saved draft?')) {
+      const d = JSON.parse(draft);
+      formTitle.value = d.title || '';
+      formDescription.value = d.description || '';
+      d.questions && d.questions.forEach(q => questionList.appendChild(makeQuestionCard({
+        question_text: q.questionText || q.question_text,
+        question_type: q.type || q.question_type,
+        is_required: q.is_required || 0,
+        options: q.options || []
+      })));
+    } else {
+      localStorage.removeItem('formDraft');
+    }
+  }
+});
+</script>
+<script src="{{ url_for('static', filename='edit_form_functions.js') }}"></script>
+</body>
+</html>

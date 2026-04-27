@@ -1,0 +1,130 @@
+/* ---------- SIDEBAR ---------- */
+.sidebar {
+    width: 260px; /* Same width for all pages */
+    min-width: 260px;   /* prevent it from expanding */
+    max-width: 260px;
+    background: white;
+    padding: 24px 20px;
+    border-right: 1px solid #e2e8f0;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box; /* ensures padding doesn’t make it wider */
+}
+
+/* Logo */
+.logo {
+    font-size: 22px;
+    font-weight: 700;
+    color: #1e293b;
+}
+
+.dashboard-container {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* User Block */
+.user-block {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    margin: 24px 0;
+    background: #f8fafc;
+    padding: 14px;
+    border-radius: 12px;
+}
+
+.avatar {
+    width: 44px;
+    height: 44px;
+    background: #cbd5e1;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+}
+
+.user-name {
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.badge {
+    font-size: 11px;
+    padding: 2px 6px;
+    border-radius: 6px;
+}
+
+.badge.admin {
+    background: #e9d5ff;
+    color: #6b21a8;
+}
+
+/* Navigation */
+.nav {
+    display: flex;
+    flex-direction: column;
+    margin-top: 10px;
+}
+
+.nav-item {
+    padding: 12px 14px;
+    text-decoration: none;
+    font-size: 15px;
+    color: #475569;
+    border-radius: 8px;
+    margin-bottom: 4px;
+}
+
+.nav-item:hover {
+    background: #f1f5f9;
+    color: #0f172a;
+}
+
+.nav-item.active {
+    background: #0f172a;
+    color: white;
+}
+
+/* Logout */
+.logout {
+    margin-top: auto;
+    padding: 12px 14px;
+    border: none;
+    background: transparent;
+    color: #dc2626;
+    border-radius: 8px;
+    text-align: left;
+    cursor: pointer;
+}
+
+.logout:hover {
+    background: #fee2e2;
+}
+
+/* Topbar */
+.topbar {
+    background: white;
+    border-bottom: 1px solid #e2e8f0;
+    padding: 18px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.avatar-sm {
+    width: 34px;
+    height: 34px;
+    background: #cbd5e1;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.profile-mini {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}

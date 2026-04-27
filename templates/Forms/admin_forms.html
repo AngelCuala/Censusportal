@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Staff Census Form</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='Admin/admin_forms.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='sidebar.css') }}">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</head>
+
+<body class="forms-page">
+
+  <!-- MAIN LAYOUT -->
+  <div class="dashboard-container">
+
+    <!-- SIDEBAR -->
+    {% include "sidebar.html" %}
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content-area">
+      <div class="page-header">
+        <h2>Census Form</h2>
+        <p>Fill up the census information below</p>
+      </div>
+
+        <form method="POST" action="{{ url_for('submit_form') }}">
+        <!-- GENERAL INFO -->
+        <h2>General Info</h2>
+        <div class="two-column-section">
+            <input type="text" name="lastName" placeholder="Last Name" required>
+            <input type="text" name="firstName" placeholder="First Name" required>
+            <input type="text" name="middleName" placeholder="Middle Name">
+            <input type="text" name="extName" placeholder="Extension Name">
+            <input type="date" name="dob" placeholder="Date of Birth">
+            <input type="number" name="age" placeholder="Age">
+            <select name="sex">
+              <option value="">Select Sex</option>
+              <option value="Male">Male</option>
+              <option value="Female">Female</option>
+            </select>
+            <input type="text" name="religion" placeholder="Religion">
+            <input type="text" name="otherReligion" placeholder="Other Religion">
+            <input type="text" name="contact" placeholder="Contact Number">
+            <input type="date" name="dateOfInterview" placeholder="Date of Interview">
+        </div>
+
+        <!-- FULL-WIDTH FIELDS -->
+        <input type="text" name="houseNo" placeholder="House No.">
+        <input type="text" name="street" placeholder="Street">
+        <!-- FILTER BY BARANGAY -->
+<div class="barangay-filter">
+  <select id="barangaySelect">
+    <option value="all">All Barangays</option>
+    <option value="Barangay Zone I">Barangay Zone I</option>
+    <option value="Barangay Zone II">Barangay Zone II</option>
+    <option value="Barangay Zone III">Barangay Zone III</option>
+    <option value="Barangay Zone IV">Barangay Zone IV</option>
+    <option value="Barangay Zone V">Barangay Zone V</option>
+    <option value="Barangay Zone VI">Barangay Zone VI</option>
+    <option value="Barangay Zone VII">Barangay Zone VII</option>
+    <option value="Barangay Zone VIII">Barangay Zone VIII</option>
+    <option value="De La Paz">De La Paz</option>
+    <option value="San Antonio">San Antonio</option>
+    <option value="San Buenaventura">San Buenaventura</option>
+    <option value="San Diego">San Diego</option>
+    <option value="San Isidro">San Isidro</option>
+    <option value="San Jose">San Jose</option>
+    <option value="San Juan">San Juan</option>
+    <option value="San Luis">San Luis</option>
+    <option value="San Pablo">San Pablo</option>
+    <option value="San Pedro">San Pedro</option>
+    <option value="San Rafael">San Rafael</option>
+    <option value="San Roque">San Roque</option>
+    <option value="San Salvador">San Salvador</option>
+    <option value="Santo Domingo">Santo Domingo</option>
+    <option value="Santo Tomas">Santo Tomas</option>
+  </select>
+</div>
+
+<!-- FORMS GRID (add a data attribute for barangay) -->
+<div class="forms-grid">
+  {% for form in forms %}
+  <div class="form-card" data-barangay="{{ form.barangay }}">
+    <!-- existing form content -->
+  </div>
+  {% endfor %}
+</div>
+
+<!-- FILTER SCRIPT -->
+<script>
+document.getElementById('barangaySelect').addEventListener('change', function() {
+    const selected = this.value;
+    const forms = document.querySelectorAll('.form-card');
+    forms.forEach(form => {
+        if (selected === 'all' || form.dataset.barangay === selected) {
+            form.style.display = 'block';
+        } else {
+            form.style.display = 'none';
+        }
+    });
+});
+</script>
+
+        <!-- EMPLOYMENT INFO -->
+        <h2>Employment Info</h2>
+        <div class="mb-3">
+            <label for="jobType" class="form-label">Job Type</label>
+            <select id="jobType" name="jobType" class="form-select" onchange="toggleEmploymentSection()">
+                <option value="">Select...</option>
+                <option value="Private">Private</option>
+                <option value="Government">Government</option>
+                <option value="Self-employed">Self-employed</option>
+                <option value="None">None</option>
+            </select>
+        </div>
+
+        <div id="employment_section" style="display:none; margin-top:20px;" class="two-column-section">
+            <div id="employerField">
+                <label class="form-label">Employer</label>
+                <input type="text" class="form-control" name="employer">
+            </div>
+            <div>
+                <label class="form-label">Employment Status</label>
+                <select name="employmentStatus" class="form-select">
+                    <option value="">Select...</option>
+                    <option value="Contractual">Contractual</option>
+                    <option value="Regular/Permanent">Regular/Permanent</option>
+                </select>
+            </div>
+            <div>
+                <label class="form-label">Work Place</label>
+                <select id="workPlace" name="workPlace" class="form-select" onchange="toggleOtherPlace()">
+                    <option value="">Select...</option>
+                    <option value="Luisiana">Luisiana</option>
+                    <option value="Ibang bayan">Ibang bayan</option>
+                </select>
+            </div>
+            <div id="otherPlaceField" style="display:none;">
+                <label class="form-label">Specify Other Place</label>
+                <input type="text" class="form-control" name="workOtherText">
+            </div>
+            <div>
+                <label class="form-label">Monthly Income</label>
+                <input type="text" class="form-control" name="monthlyIncome" oninput="formatIncome(this)">
+            </div>
+        </div>
+
+        <!-- YOUTH INFO -->
+<h2>Youth Info (15–30 yrs)</h2>
+
+<div class="two-column-section">
+    <!-- Row 1: Highest Education (full width) -->
+    <div class="full-width">
+        <input type="text" name="highestEducation" placeholder="Highest Education">
+    </div>
+
+    <!-- Row 2: Still In School + Reason Leaving + Other Reason + School Name -->
+    <div class="full-width">
+        <div class="youth-row">
+            <div class="form-check">
+                <input class="form-check-input" type="checkbox" name="stillInSchool" id="stillInSchool">
+                <label class="form-check-label" for="stillInSchool">Still In School</label>
+            </div>
+        </div>
+    </div>
+
+    <!-- Remaining Youth Inputs (two columns) -->
+            <div>
+                <input type="text" name="reasonLeavingSchool" placeholder="Reason Leaving School">
+            </div>
+
+            <div>
+                <input type="text" name="otherReason" placeholder="Other Reason">
+            </div>
+
+            <div>
+                <input type="text" name="schoolName" placeholder="School Name">
+            </div>
+    <div class="full-width">
+        <div class="youth-row">
+            <div class="form-check">
+                <input class="form-check-input" type="checkbox" name="alsInterest" id="alsInterest">
+                <label class="form-check-label" for="alsInterest">ALS Interest</label>
+            </div>
+        </div>
+    </div>
+
+    <div>
+        <input type="text" name="voterStatus" placeholder="Voter Status">
+    </div>
+
+    <div>
+        <input type="text" name="youthStatus" placeholder="Youth Status">
+    </div>
+
+        <div class="full-width">
+        <div class="youth-row">
+            <div class="form-check">
+                <input class="form-check-input" type="checkbox" name="youthMemberOrg" id="youthMemberOrg">
+                <label class="form-check-label" for="youthMemberOrg">Youth Member Organization</label>
+            </div>
+        </div>
+    </div>
+    <div>
+        <input type="text" name="orgName" placeholder="Organization Name">
+    </div>
+
+    <div>
+        <input type="text" name="orgInterest" placeholder="Org Interest">
+    </div>
+
+    <div>
+        <input type="text" name="skSuggestion" placeholder="SK Suggestion">
+    </div>
+</div>
+
+        <!-- CHILDREN INFO SECTION (Hidden until age <= 4) -->
+        <div id="children_section" style="display:none; margin-top:20px;" class="two-column-section">
+            <h3>Children Information</h3>
+            <hr>
+            <div class="form-check mb-3">
+                <input class="form-check-input" type="checkbox" name="hasBirthCert">
+                <label class="form-check-label">Has Birth Certificate</label>
+            </div>
+            <div>
+                <label class="form-label">Immunization Status</label>
+                <select class="form-select" name="immunizationStatus">
+                    <option value="">Select...</option>
+                    <option value="Complete">Complete</option>
+                    <option value="Incomplete">Incomplete</option>
+                    <option value="None">None</option>
+                </select>
+            </div>
+            <div class="form-check mb-3">
+                <input class="form-check-input" type="checkbox" name="attendsSchool" id="attends_school" onchange="toggleSchoolFields()">
+                <label class="form-check-label">Attends School</label>
+            </div>
+            <div id="school_fields">
+                <input type="text" name="schoolName" placeholder="School Name">
+                <input type="text" name="gradeLevel" placeholder="Grade Level">
+            </div>
+            <div>
+                <label class="form-label">Health Problems</label>
+                <input class="form-control" name="healthProblems">
+            </div>
+        </div>
+
+        <button type="submit">Submit Form</button>
+      </form>
+
+    </main>
+  </div>
+
+<script>
+function toggleEmploymentSection() {
+    const jobType = document.getElementById('jobType').value;
+    const section = document.getElementById('employment_section');
+    const employerField = document.getElementById('employerField');
+
+    if (jobType && jobType !== "None") {
+        section.style.display = "grid";
+        employerField.style.display = jobType === "Self-employed" ? "none" : "block";
+    } else {
+        section.style.display = "none";
+        document.querySelectorAll("#employment_section input, #employment_section select")
+            .forEach(el => {
+                if (el.tagName === "SELECT") el.selectedIndex = 0;
+                else el.value = "";
+            });
+    }
+}
+
+function toggleOtherPlace() {
+    const workPlace = document.getElementById('workPlace').value;
+    const otherField = document.getElementById('otherPlaceField');
+    otherField.style.display = workPlace === "Ibang bayan" ? "block" : "none";
+}
+
+function formatIncome(input) {
+    let value = input.value.replace(/,/g, '');
+    if (!isNaN(value) && value.length > 0) {
+        input.value = Number(value).toLocaleString();
+    } else {
+        input.value = '';
+    }
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+    const ageInput = document.querySelector("input[name='age']");
+    ageInput.addEventListener("input", checkAge);
+});
+
+function checkAge() {
+    const age = parseInt(document.querySelector("input[name='age']").value);
+    const childSection = document.getElementById("children_section");
+
+    if (!isNaN(age) && age <= 4) {
+        childSection.style.display = "grid";
+    } else {
+        childSection.style.display = "none";
+        clearChildrenFields();
+    }
+}
+
+function toggleSchoolFields() {
+    const checkbox = document.getElementById("attends_school");
+    const fields = document.getElementById("school_fields");
+    fields.style.display = checkbox.checked ? "block" : "none";
+}
+
+function clearChildrenFields() {
+    document.querySelectorAll("#children_section input, #children_section select")
+        .forEach(el => {
+            if (el.type === "checkbox") el.checked = false;
+            else el.value = "";
+        });
+    document.getElementById("school_fields").style.display = "none";
+}
+</script>
+
+</body>
+</html>

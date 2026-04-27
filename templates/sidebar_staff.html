@@ -1,0 +1,37 @@
+<aside class="sidebar">
+    <h2 class="logo">CMS</h2>
+
+    <div class="user-block">
+        <div class="avatar">{{ user.first_name[0] | upper }}</div>
+        <div>
+            <p class="user-name">{{ user.first_name }} {{ user.last_name }}</p>
+            <span class="badge staff">{{ session['role'] | capitalize }}</span>
+        </div>
+    </div>
+
+    <nav class="nav">
+        <a href="{{ url_for('dashboard_staff') }}"
+           class="nav-item {% if request.endpoint == 'dashboard_staff' %}active{% endif %}">
+            Home
+        </a>
+
+        <a href="{{ url_for('teams_staff') }}"
+           class="nav-item {% if request.endpoint == 'teams_staff' %}active{% endif %}">
+            Teams
+        </a>
+
+        <a href="{{ url_for('staff_form') }}"
+           class="nav-item {% if request.endpoint == 'form_builder_staff' %}active{% endif %}">
+            Census Form
+        </a>
+
+        <a href="{{ url_for('view_respondents') }}"
+           class="nav-item {% if request.endpoint == 'view_respondents' %}active{% endif %}">
+            View Respondents
+        </a>
+
+    <a href="{{ url_for('logout') }}" class="logout"
+        class="nav-item {% if request.endpoint == 'logout' %}active{% endif %}">
+        Logout
+    </a>
+</aside>

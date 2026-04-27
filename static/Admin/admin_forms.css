@@ -1,0 +1,201 @@
+/* ====== GENERAL PAGE LAYOUT ====== */
+.forms-page {
+    background: #f4f6fb;
+    font-family: "Poppins", sans-serif;
+    color: #333;
+    margin: 0;
+}
+
+.main-content-area {
+    padding: 30px;
+    width: 100%;
+}
+
+.page-header h2 {
+    font-size: 28px;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.page-header p {
+    color: #777;
+    margin-bottom: 25px;
+}
+
+/* ====== FORM WRAPPER ====== */
+form {
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+/* ====== SECTION HEADERS ====== */
+form h2, form h3, form h4 {
+    font-weight: 600;
+    margin-top: 30px;
+    margin-bottom: 15px;
+    color: #2c3e50;
+}
+
+hr {
+    border: none;
+    height: 1px;
+    background: #dcdcdc;
+    margin: 15px 0;
+}
+
+/* ====== ALL INPUT / SELECT FIELDS ====== */
+form input, form select {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    margin-bottom: 12px;
+    font-size: 14px;
+    transition: all .2s;
+}
+
+form input:focus, form select:focus {
+    outline: none;
+    border-color: #4a6cf7;
+    box-shadow: 0 0 6px rgba(74,108,247,0.3);
+}
+
+/* ====== CHECKBOXES ====== */
+.form-check-input {
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+}
+
+.form-check-label {
+    margin-left: 5px;
+}
+
+/* ====== BUTTON ====== */
+button[type="submit"] {
+    margin-top: 20px;
+    padding: 12px 18px;
+    background: #4a6cf7;
+    border: none;
+    color: white;
+    font-size: 16px;
+    font-weight: 600;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+button[type="submit"]:hover {
+    background: #3a57d7;
+}
+
+/* ====== CHILDREN + EMPLOYMENT BOX UI ====== */
+#children_section, #employment_section {
+    background: #f8faff;
+    border: 1px solid #d7e0ff;
+    padding: 20px;
+    border-radius: 14px;
+    margin-top: 15px;
+}
+
+/* ====== 2-COLUMN LAYOUT FOR MOST FIELDS ====== */
+.two-column-section {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px; /* spacing between columns and rows */
+    margin-bottom: 15px;
+}
+
+.two-column-section input,
+.two-column-section select {
+    width: 100%;       /* take full width of column */
+    height: 34px;
+    padding: 6px 10px;
+    font-size: 14px;
+    border-radius: 8px;
+    box-sizing: border-box;
+}
+
+.two-column-section .form-check {
+    display: flex;
+    align-items: center;
+    gap: 6px;          /* spacing between checkbox and label */
+}
+
+.two-column-section {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.two-column-section {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+/* Make specific rows full-width */
+.full-width {
+    grid-column: 1 / -1;
+}
+
+/* Row with multiple inputs */
+.youth-row {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.youth-row > div,
+.youth-row .form-check {
+    flex: 1;
+}
+
+.youth-row input {
+    width: 100%;
+    padding: 6px 10px;
+    height: 34px;
+    border-radius: 8px;
+    font-size: 14px;
+    box-sizing: border-box;
+}
+
+.youth-row .form-check {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex: 0 0 auto;
+}
+
+/* Make checkbox same size as ALS Interest */
+.youth-row .form-check-input {
+    width: 18px;
+    height: 18px;
+    margin: 0; /* remove default spacing in flex */
+}
+
+
+/* ====== EXCEPTIONS (FULL WIDTH) ====== */
+/* Make specific fields slightly narrower */
+input[name="houseNo"],
+input[name="street"],
+input[name="barangay"],
+select[name="jobType"],
+input[name="highestEducation"] {
+    max-width: 850px;        /* slightly smaller than full width */
+    width: 100%;
+    margin-bottom: 12px;
+}
+
+/* Ensure Barangay overrides two-column grid */
+.two-column-section select[name="barangay"] {
+    max-width: 300px;        /* shrink */
+    width: 100%;             /* fill column but smaller than full container */
+    margin: 0 auto 12px auto; /* center it */
+    display: block;
+}
+

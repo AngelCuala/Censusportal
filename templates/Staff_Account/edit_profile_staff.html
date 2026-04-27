@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Edit Profile</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='sidebar_staff.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='edit_profile_staff.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='profile_modal.css') }}">
+</head>
+<body>
+  <div class="dashboard-container">
+    {% include 'sidebar_staff.html' %}
+
+    <main class="main-content">
+      <!-- Page Header -->
+      <div class="header">
+        <h2>Edit Profile</h2>
+        <a class="back-btn" href="{{ url_for('dashboard_staff') }}">Back</a>
+      </div>
+
+      <!-- Profile Form Box -->
+      <form method="POST" class="profile-form">
+        <h2>Profile Information</h2>
+
+        <label for="first_name">First Name</label>
+        <input type="text" id="first_name" name="first_name" value="{{ user.first_name }}" required>
+
+        <label for="middle_name">Middle Name</label>
+        <input type="text" id="middle_name" name="middle_name" value="{{ user.middle_name or '' }}">
+
+        <label for="last_name">Last Name</label>
+        <input type="text" id="last_name" name="last_name" value="{{ user.last_name }}" required>
+
+        <label for="email">Email Address</label>
+        <input type="email" id="email" name="email" value="{{ user.email }}" required>
+
+        <label for="role">Role</label>
+        <input type="text" id="role" value="{{ user.role | capitalize }}" readonly>
+
+        <button type="submit" class="update-btn">Save Changes</button>
+      </form>
+    </main>
+  </div>
+</body>
+</html>

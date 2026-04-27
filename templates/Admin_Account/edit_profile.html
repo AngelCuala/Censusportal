@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Edit Profile</title>
+      <link rel="stylesheet" href="{{ url_for('static', filename='Admin/dashboard_admin.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='profile_modal.css') }}">
+</head>
+<body>
+  <div class="dashboard-container">
+    {% include 'sidebar.html' %}
+
+    <main class="main-content">
+      <!-- Page Header -->
+      <div class="header">
+        <h2>Edit Profile</h2>
+        <a class="back-btn" href="{{ url_for('dashboard_admin') }}">Back</a>
+      </div>
+
+      <!-- Profile Form Box -->
+      <div class="profile-box">
+        <h3>Profile Information</h3>
+        <form method="POST" class="profile-form">
+          <label>First Name</label>
+          <input type="text" name="first_name" value="{{ user.first_name }}" required>
+
+          <label>Middle Name</label>
+          <input type="text" name="middle_name" value="{{ user.middle_name or '' }}">
+
+          <label>Last Name</label>
+          <input type="text" name="last_name" value="{{ user.last_name }}" required>
+
+          <label>Email Address</label>
+          <input type="email" name="email" value="{{ user.email }}" required>
+
+          <label>Role</label>
+          <input type="text" value="{{ user.role | capitalize }}" readonly>
+
+          <button type="submit" class="update-btn">Save Changes</button>
+        </form>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

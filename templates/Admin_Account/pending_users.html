@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Pending Users | Census Portal</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='sidebar.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='Admin/user_list.css') }}">
+</head>
+
+<body class="users-page">
+  <div class="container">
+
+    {% include 'sidebar.html' %}
+
+    <div class="main">
+
+      <header class="topbar">
+        <h1>Pending Accounts</h1>
+      </header>
+
+      <main class="main-content">
+
+        <div class="header">
+          <h2>Pending User Approvals</h2>
+        </div>
+
+        <div class="table-container">
+          <div class="table-header">
+            <span>User</span>
+            <span>Email</span>
+            <span>Role</span>
+            <span>Actions</span>
+          </div>
+
+          {% for user in users %}
+          <div class="table-row">
+            <span>{{ user.first_name }} {{ user.last_name }}</span>
+            <span>{{ user.email }}</span>
+            <span>{{ user.role }}</span>
+            <span>
+              <a href="{{ url_for('approve_user', user_id=user.id) }}" class="remove-btn">Approve</a>
+            </span>
+          </div>
+          {% endfor %}
+        </div>
+
+      </main>
+    </div>
+  </div>
+</body>
+</html>

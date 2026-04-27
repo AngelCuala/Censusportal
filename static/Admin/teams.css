@@ -1,0 +1,301 @@
+/* =========================================================
+   YOUR ORIGINAL TEAMS PAGE CSS  (unchanged)
+   ========================================================= */
+body.teams-page {
+  background-color: #f5f6fa;
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+}
+
+.container {
+  display: flex;
+  min-height: 100vh;
+}
+
+.main {
+  flex: 1;
+  padding: 30px;
+}
+
+.main-content {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+/* Header */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.header h2 {
+  font-size: 24px;
+  font-weight: 600;
+  color: #333;
+}
+
+.header p {
+  color: #555;
+  margin-top: 4px;
+}
+
+.add-team-btn {
+  background-color: #222;
+  color: white;
+  text-decoration: none;
+  padding: 10px 18px;
+  border-radius: 8px;
+  font-weight: 600;
+  transition: background 0.2s;
+  cursor: pointer;
+}
+
+.add-team-btn:hover {
+  background-color: #333;
+}
+
+/* Stats Boxes */
+.stats-container {
+  display: flex;
+  gap: 20px;
+}
+
+.stat-box {
+  flex: 1;
+  background: #fff;
+  border-radius: 15px;
+  padding: 20px;
+  text-align: center;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+.stat-box h3 {
+  font-size: 18px;
+  color: #444;
+  margin-bottom: 8px;
+}
+
+.stat-box p {
+  font-size: 26px;
+  font-weight: 700;
+}
+
+.red p { color: #e74c3c; }
+.green p { color: #2ecc71; }
+.blue p { color: #3498db; }
+
+/* Teams Grid */
+.teams-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+}
+
+/* Team Card */
+.team-card {
+  background: #fff;
+  border-radius: 15px;
+  padding: 20px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.team-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+}
+
+.team-info {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.team-icon {
+  width: 44px;
+  height: 44px;
+  background: #e2e8f0;
+  border-radius: 12px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 18px;
+}
+
+.team-info h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: #333;
+}
+
+.team-info p {
+  margin: 0;
+  font-size: 14px;
+  color: #555;
+}
+
+.more-btn {
+  background: transparent;
+  border: none;
+  font-size: 18px;
+  cursor: pointer;
+  color: #888;
+}
+
+.team-stats {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  border-top: 1px solid #e2e8f0;
+  padding-top: 10px;
+}
+
+.stat-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  color: #555;
+}
+
+.stat-row span:last-child {
+  color: #333;
+  font-weight: 600;
+}
+
+/* Team Actions */
+.team-actions .full{
+  width: 100%;
+}
+
+.action-btn {
+  flex: 1;
+  padding: 8px 12px;
+  background: #f1f5f9;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.action-btn:hover {
+  background: #e2e8f0;
+}
+
+
+
+
+/* =========================================================
+   YOUR CREATE TEAM FORM CSS (unchanged, added only spacing)
+   ========================================================= */
+
+/* Container */
+.team-form-container {
+  width: 90%;
+  margin-top: 10px;
+  padding: 0;
+}
+
+.team-form-box {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  padding: 50px;
+  width: 100%;
+  border-radius: 30px;
+}
+
+/* Title */
+.form-title {
+  color: #0f172a;
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+
+/* Inputs */
+.label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 14px;
+  color: #334155;
+}
+
+.input,
+.textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  background: #f8fafc;
+  font-size: 15px;
+}
+
+.input:focus,
+.textarea:focus {
+  outline: none;
+  border-color: #0f172a;
+  box-shadow: 0 0 0 2px rgba(15, 23, 42, 0.25);
+}
+
+/* Button row */
+.button-row {
+  margin-top: 20px;
+  display: flex;
+  gap: 10px;
+}
+
+/* Primary button */
+.btn-primary {
+  padding: 10px 20px;
+  background: #0f172a;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.btn-primary:hover {
+  background: #1e293b;
+}
+
+/* Secondary button */
+.btn-secondary {
+  padding: 10px 20px;
+  background: #f1f5f9;
+  color: #334155;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.btn-secondary:hover {
+  background: #e2e8f0;
+}
+
+/* =========================================================
+   DELETE TEAM BUTTON
+   ========================================================= */
+.delete-btn {
+  padding: 8px 16px;
+  background-color: #f44336; /* red */
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.delete-btn:hover {
+  background-color: #d32f2f;
+  transform: translateY(-2px);
+}

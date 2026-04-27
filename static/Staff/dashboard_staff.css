@@ -1,0 +1,167 @@
+/* Base styles */
+body {
+  font-family: 'Poppins', sans-serif;
+  background-color: #f5f6fa;
+  margin: 0;
+  padding: 20px;
+  color: #1e293b;
+  overflow-x: hidden;
+}
+
+.main-content-area {
+  flex: 1; 
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.layout {
+  display: flex;
+  flex-direction: row;
+  width: 100%;
+  min-height: 100vh;
+}
+
+/* Card styles */
+.card {
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+/* Welcome card */
+.welcome h2 {
+  margin-bottom: 8px;
+}
+
+.welcome p {
+  color: #64748b;
+}
+
+/* Stats grid */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 24px;
+}
+
+.stat {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+}
+
+.stat-info p:first-child {
+  color: #64748b;
+  margin: 0 0 4px 0;
+}
+
+.stat-value {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #1e293b;
+}
+
+.stat-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.stat-icon i {
+  width: 24px;
+  height: 24px;
+  color: #ffffff;
+}
+
+/* Icon colors */
+.blue { background-color: #3b82f6; }
+.purple { background-color: #8b5cf6; }
+.orange { background-color: #f97316; }
+.green { background-color: #22c55e; }
+
+/* Recent Activity */
+.recent-activity .card-header {
+  border-bottom: 1px solid #e2e8f0;
+  margin-bottom: 0;
+  padding-bottom: 12px;
+}
+
+.activity-list .activity-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  padding: 16px 0;
+  border-bottom: 1px solid #e2e8f0;
+  transition: background-color 0.2s;
+}
+
+.activity-list .activity-item:last-child {
+  border-bottom: none;
+}
+
+.activity-list .activity-item:hover {
+  background-color: #f8fafc;
+}
+
+.activity-info p:first-child {
+  margin: 0;
+  font-weight: 500;
+  color: #1e293b;
+}
+
+.activity-form {
+  margin-top: 4px;
+  color: #64748b;
+}
+
+.activity-time {
+  color: #94a3b8;
+  font-size: 0.875rem;
+}
+
+.profile-modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.profile-modal-content {
+    background: #fff;
+    padding: 20px;
+    border-radius: 10px;
+    width: 350px;
+    animation: pop .25s ease-out;
+}
+
+@keyframes pop {
+    from { transform: scale(0.8); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+.close-btn {
+    cursor: pointer;
+    float: right;
+    font-size: 22px;
+    font-weight: bold;
+}
+

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Answer Form</title>
+</head>
+<body>
+<h1>{{ form.title }}</h1>
+<p>{{ form.description }}</p>
+
+
+<form method="POST">
+{% for q in questions %}
+<label>{{ q.question_text }} {% if q.is_required %>*{% endif %}</label><br>
+
+
+{% if q.question_type == 'text' %}
+<input type="text" name="{{ q.id }}" {% if q.is_required %}required{% endif %}><br>
+{% elif q.question_type == 'number' %}
+<input type="number" name="{{ q.id }}" {% if q.is_required %}required{% endif %}><br>
+{% elif q.question_type == 'date' %}
+<input type="date" name="{{ q.id }}" {% if q.is_required %}required{% endif %}><br>
+{% endif %}
+<br>
+{% endfor %}
+
+
+<button type="submit">Submit</button>
+</form>
+</body>
+</html>

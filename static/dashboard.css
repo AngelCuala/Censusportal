@@ -1,0 +1,237 @@
+/* ===== Reset ===== */
+.dashboard-container {
+  display: flex;
+  min-height: 100vh;
+  gap: 1rem;
+}
+
+.main-content-area {
+  flex: 1;
+  padding: 2rem;
+  background: #f9f9fb;
+}
+
+.page-header h1 {
+  font-size: 1.8rem;
+  margin-bottom: 0.25rem;
+}
+
+.page-header p {
+  font-size: 0.95rem;
+  color: #555;
+}
+
+/* Cards */
+.card {
+  background: #fff;
+  border-radius: 10px;
+  padding: 1rem 1.5rem;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+  margin-bottom: 1.5rem;
+}
+
+/* Grid layout for stats */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1rem;
+}
+
+/* Statistics Card */
+.stat {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.8rem 1rem;
+}
+
+.stat-info p {
+  margin: 0;
+}
+.stat-value {
+  font-weight: 600;
+  font-size: 1.3rem;
+}
+
+.stat-icon i {
+  font-size: 1.5rem;
+}
+
+/* Tables / lists */
+.members-list, .respondents-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Inter", sans-serif;
+}
+
+body {
+    background: #f5f7fa;
+    color: #0f172a;
+}
+
+/* ===== Layout ===== */
+.layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* ===== Sidebar ===== */
+.sidebar {
+    width: 260px;
+    background: #ffffff;
+    border-right: 1px solid #e2e8f0;
+    display: flex;
+    flex-direction: column;
+    padding: 24px 18px;
+}
+
+.sidebar-header .logo {
+    font-size: 22px;
+    font-weight: 700;
+    color: #1e293b;
+}
+
+/* ===== User Block ===== */
+.sidebar-user {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    margin: 24px 0;
+    padding: 14px 10px;
+    border-radius: 12px;
+    background: #f8fafc;
+}
+
+.user-avatar {
+    width: 42px;
+    height: 42px;
+    background: #cbd5e1;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    color: #334155;
+}
+
+.user-info .user-name {
+    font-size: 15px;
+    font-weight: 600;
+    color: #1e293b;
+}
+
+.badge {
+    font-size: 11px;
+    padding: 2px 6px;
+    border-radius: 6px;
+}
+
+.badge.admin {
+    background: #e9d5ff;
+    color: #6b21a8;
+}
+
+/* ===== Navigation ===== */
+.nav {
+    display: flex;
+    flex-direction: column;
+    margin-top: 15px;
+}
+
+.nav-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    font-size: 15px;
+    color: #475569;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: 0.2s ease;
+}
+
+.nav-item:hover {
+    background: #f1f5f9;
+    color: #0f172a;
+}
+
+.nav-item.active {
+    background: #0f172a;
+    color: #ffffff;
+}
+
+/* ===== Sidebar Footer ===== */
+.sidebar-footer {
+    margin-top: auto;
+}
+
+.logout-btn {
+    width: 100%;
+    padding: 12px 14px;
+    border: none;
+    background: transparent;
+    text-align: left;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 15px;
+    color: #dc2626;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logout-btn:hover {
+    background: #fee2e2;
+}
+
+/* ===== Main ===== */
+.main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ===== Top Bar ===== */
+.topbar {
+    background: #ffffff;
+    border-bottom: 1px solid #e2e8f0;
+    padding: 16px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.topbar h1 {
+    font-size: 22px;
+    font-weight: 600;
+}
+
+.top-profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.avatar-small {
+    width: 32px;
+    height: 32px;
+    background: #cbd5e1;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: 600;
+}
+
+/* ===== Content ===== */
+.content {
+    padding: 24px;
+}

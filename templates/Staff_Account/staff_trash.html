@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Trash Bin</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='trash.css') }}">
+  <link href="https://cdn.jsdelivr.net/npm/lucide-static@0.261.0/dist/lucide.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='sidebar_staff.css') }}">
+</head>
+<body>
+  <div class="layout">
+      <div class="dashboard-container">
+    {% include 'sidebar.html' %}
+
+      <div class="main">
+    <!-- Header -->
+    <div class="header">
+      <div>
+        <h2>Trash Bin</h2>
+        <p>Restore or permanently delete items</p>
+      </div>
+      <button class="empty-trash">Empty Trash</button>
+    </div>
+
+    <!-- Filters -->
+    <div class="filters">
+      <button class="filter-btn active" data-filter="all">All Items ({{ items|length }})</button>
+      <button class="filter-btn" data-filter="form">Forms ({{ items|selectattr('type','equalto','form')|list|length }})</button>
+      <button class="filter-btn" data-filter="user">Users ({{ items|selectattr('type','equalto','user')|list|length }})</button>
+    </div>
+
+    <!-- Items List -->
+    <div class="items-list">
+      {% for item in items %}
+      <div class="item {{ item.type }}">
+        <div class="item-icon">
+          {% if item.type == 'form' %}
+          <div class="icon form">📄</div>
+          {% else %}
+          <div class="icon user">👤</div>
+          {% endif %}
+        </div>
+        <div class="item-content">
+          <div class="item-header">
+            <h3>{{ item.name }}</h3>
+            <span class="item-type">{{ item.type }}</span>
+          </div>
+          <p class="item-description">{{ item.description }}</p>
+          <p class="item-meta">Deleted by {{ item.deletedBy }} • {{ item.deletedDate }}</p>
+          <div class="item-actions">
+            <button class="restore-btn">Restore 🔄</button>
+            <button class="delete-btn">Delete ❌</button>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</body>
+</html>

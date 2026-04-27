@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Staff Trash Bin</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='Admin/trash.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='sidebar.css') }}">
+</head>
+<body>
+  <div class="layout">
+    <div class="dashboard-container">
+
+      {% include 'sidebar_staff.html' %}
+
+      <div class="main">
+        <!-- Header -->
+        <div class="header">
+          <div>
+            <h2>Trash Bin</h2>
+            <p>Restore or permanently delete forms you created</p>
+          </div>
+        </div>
+
+        <!-- Filters -->
+        <div class="filters">
+          <button class="filter-btn active" data-filter="all">All Items ({{ items|length }})</button>
+          <button class="filter-btn" data-filter="form">Responses ({{ items|length }})</button>
+        </div>
+
+<!-- Items List -->
+<div class="items-list">
+  {% if items|length > 0 %}
+    {% for item in items %}
+      <div class="deleted-box item form">
+        <div class="item-icon">
+          <div class="icon form">📄</div>
+        </div>
+        <div class="item-content">
+          <div class="item-header">
+            <h3>{{ item.name }}</h3>
+            <span class="item-type">form</span>
+          </div>
+          <p class="item-description">{{ item.description }}</p>
+          <p class="item-meta">Deleted by {{ item.deleted_by }} • {{ item.deleted_date }}</p>
+          <div class="item-actions">
+            <form action="{{ url_for('restore_form_staff', item_id=item.id) }}" method="post">
+              <button type="submit" class="btn btn-success btn-sm">Restore</button>
+            </form>
+            <form action="{{ url_for('permanent_delete_form_staff', item_id=item.id) }}" method="post">
+              <button type="submit" class="btn btn-danger btn-sm">Delete Permanently</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    {% endfor %}
+  {% else %}
+    <!-- Empty State Box -->
+    <div class="deleted-box empty-box" style="display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 40px; border: 1px solid #e2e8f0; border-radius: 12px; box-shadow: 0 2px 6px rgba(0,0,0,0.05);">
+      <div class="trash-icon" style="font-size: 48px; margin-bottom: 15px;">🗑</div>
+      <p style="font-size: 18px; color: #475569;">No deleted Responses</p>
+    </div>
+  {% endif %}
+</div>
+
+
+      </div>
+    </div>
+  </div>
+</body>
+</html>

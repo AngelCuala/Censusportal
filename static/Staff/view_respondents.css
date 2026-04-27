@@ -1,0 +1,179 @@
+/* General Page Layout */
+.forms-page {
+    font-family: Arial, sans-serif;
+    background-color: #f5f6fa;
+    color: #333;
+}
+
+.dashboard-container {
+    display: flex;
+}
+
+.main-content-area {
+    flex: 1;
+    padding: 2rem;
+    min-height: 100vh;
+    background-color: #fff;
+    border-radius: 12px;
+    margin: 1rem;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+/* Page Header */
+.page-header h2 {
+    font-size: 28px;
+    margin-bottom: 5px;
+}
+
+.page-header p {
+    font-size: 14px;
+    color: #666;
+}
+
+/* Filters */
+.barangay-filter,
+.search-container {
+    margin-bottom: 1rem;
+}
+
+.barangay-filter label,
+.search-container label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.barangay-filter select,
+.search-container input {
+    padding: 8px 10px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    width: 250px;
+    transition: all 0.2s;
+}
+
+.barangay-filter select:focus,
+.search-container input:focus {
+    border-color: #4a90e2;
+    outline: none;
+}
+
+/* Tabs */
+.tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 1rem;
+}
+
+.tab-button {
+    padding: 8px 16px;
+    border-radius: 20px;
+    cursor: pointer;
+    border: 1px solid #ccc;
+    background-color: #f0f0f0;
+    transition: all 0.2s;
+    font-size: 14px;
+}
+
+.tab-button.active {
+    background-color: #4a90e2;
+    color: #fff;
+    border-color: #4a90e2;
+}
+
+/* Tables */
+.respondents-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 2rem;
+    font-size: 13px;
+}
+
+.respondents-table th,
+.respondents-table td {
+    padding: 10px 12px;
+    border-bottom: 1px solid #e1e4e8;
+    text-align: left;
+}
+
+.respondents-table th {
+    background-color: #f0f0f0;
+    font-weight: bold;
+}
+
+.respondents-table tr:nth-child(even) {
+    background-color: #fafafa;
+}
+
+.respondents-table tr:hover {
+    background-color: #e6f0ff;
+}
+
+/* Responsive Scroll */
+.tab-content {
+    overflow-x: auto;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+.tab-content:not(.active) {
+    display: none;
+}
+
+/* Mobile adjustments */
+@media screen and (max-width: 1024px) {
+    .barangay-filter select,
+    .search-container input {
+        width: 100%;
+    }
+
+    .tab-button {
+        flex: 1 1 calc(50% - 8px);
+        text-align: center;
+    }
+
+    .respondents-table th,
+    .respondents-table td {
+        padding: 8px 6px;
+        font-size: 12px;
+    }
+}
+
+.respondent-card {
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  margin-bottom: 10px;
+  overflow: hidden;
+}
+
+.respondent-header {
+  background-color: #f0f0f0;
+  padding: 10px 15px;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  font-weight: bold;
+}
+
+.respondent-details {
+  display: none;
+  padding: 10px 15px;
+  background-color: #fafafa;
+}
+
+.respondent-details h4 {
+  margin-top: 0;
+}
+
+.respondent-details ul {
+  list-style: none;
+  padding-left: 0;
+  margin: 5px 0;
+}
+
+.respondent-details ul li {
+  margin-bottom: 4px;
+}

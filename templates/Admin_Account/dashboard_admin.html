@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <title>Admin Dashboard — Census Portal</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='Admin/dashboard_admin.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='sidebar.css') }}">
+</head>
+<body>
+  <div class="layout">
+    {% include 'sidebar.html' %}
+    <div class="main">
+      <header class="topbar">
+        <h1>Dashboard Overview</h1>
+        <div class="profile-mini">
+            <div class="avatar-sm" onclick="openProfile()" style="cursor:pointer;">A</div>
+            <span class="profile-name" style="cursor: pointer;" onclick="openProfile()">Admin User</span>
+            <script src="{{ url_for('static', filename='profile_modal') }}"></script>
+        </div>
+      </header>
+
+      <main class="content">
+    <!-- Content -->
+    <div class="profile-content">
+
+            <!-- Stats -->
+            <section class="stats-grid">
+
+    <div class="stat-card">
+        <p>Total Residents</p>
+        <h2>{{ total_residents }}</h2>
+        <span class="trend up">+12%</span>
+    </div>
+
+    <div class="stat-card">
+        <p>Active Teams</p>
+        <h2>{{ active_teams }}</h2>
+        <span class="trend up">+2</span>
+    </div>
+
+    <div class="stat-card">
+        <p>Response Rate</p>
+        <h2>{{ response_rate }}%</h2>
+        <span class="trend up">+3%</span>
+    </div>
+
+            </section>
+
+            <!-- Charts Row -->
+            <section class="charts-grid">
+
+                <div class="chart-card">
+                    <h3>Sex Distribution</h3>
+                    <div class="chart-placeholder">
+                        <canvas id="sexChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="chart-card">
+                    <h3>Employment Status</h3>
+                    <div class="chart-placeholder">
+                        <canvas id="employmentChart"></canvas>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- Age Chart -->
+            <section class="chart-card">
+                <h3>Age Distribution & Employment</h3>
+                <div class="chart-placeholder large">
+                    <canvas id="ageChart"></canvas>
+                </div>
+            </section>
+
+            <!-- Recent Activity -->
+<section class="activity-card">
+    <h3>Recent Team Activities</h3>
+    <div class="activity-list">
+        {% for act in recent_activities %}
+        <div class="activity">
+            <span class="who">{{ act.first_name }} {{ act.last_name }}</span>
+            <span class="action">{{ act.action }}</span>
+            <span class="time">{{ act.timestamp.strftime('%b %d, %Y %H:%M') }}</span>
+            {% if 'submit' in act.action.lower() %}
+                <span class="tag submit">Submit</span>
+            {% elif 'delete' in act.action.lower() %}
+                <span class="tag remove">Delete</span>
+            {% else %}
+                <span class="tag update">Update</span>
+            {% endif %}
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+<!-- ========================== -->
+<!--      CHART.JS GRAPHS       -->
+<!-- ========================== -->
+<script>
+// Wrap the JSON in quotes and parse it in JS
+const sex_data_safe = JSON.parse('{{ sex_data | tojson | safe }}');
+const employment_data_safe = JSON.parse('{{ employment_data | tojson | safe }}');
+const age_data_safe = JSON.parse('{{ age_data | tojson | safe }}');
+
+// Map data safely
+const sexLabels = sex_data_safe.map(item => item.sex);
+const sexCounts = sex_data_safe.map(item => item.count);
+
+const employmentLabels = employment_data_safe.map(item => item.employment_status);
+const employmentCounts = employment_data_safe.map(item => item.count);
+
+const ageCounts = [
+    age_data_safe.age_0_17 || 0,
+    age_data_safe.age_18_30 || 0,
+    age_data_safe.age_31_45 || 0,
+    age_data_safe.age_46_60 || 0,
+    age_data_safe.age_61_plus || 0
+];
+
+// Charts
+new Chart(document.getElementById('sexChart'), {
+    type: 'pie',
+    data: {
+        labels: sexLabels,       // ✅ use defined variables
+        datasets: [{
+            data: sexCounts,     // ✅ use defined variables
+            backgroundColor: ['#4f46e5','#f43f5e','#22c55e']
+        }]
+    }
+});
+
+new Chart(document.getElementById('employmentChart'), {
+    type: 'bar',
+    data: {
+        labels: employmentLabels,    // ✅ use defined variables
+        datasets: [{
+            data: employmentCounts,  // ✅ use defined variables
+            backgroundColor: '#3b82f6'
+        }]
+    },
+    options: { scales: { y: { beginAtZero: true } } }
+});
+
+new Chart(document.getElementById('ageChart'), {
+    type: 'line',
+    data: {
+        labels: ['0-17','18-30','31-45','46-60','61+'],
+        datasets: [{
+            data: ageCounts,
+            fill: false,
+            borderColor: '#facc15',
+            tension: 0.3
+        }]
+    },
+    options: { scales: { y: { beginAtZero: true } } }
+});
+</script>
+
+        </main>
+    </div>
+</div>
+
+<!-- PROFILE MODAL -->
+<div id="profileModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background: rgba(0,0,0,0.5); justify-content:center; align-items:center; z-index:9999;">
+  <div style="background:white; padding:15px 20px; border-radius:12px; width:400px; max-width:90%; max-height:90vh; overflow-y:auto; position:relative; display:flex; flex-direction:column; gap:12px;">
+
+    <!-- Close Button -->
+    <span class="close-btn" style="position:absolute; top:10px; right:15px; cursor:pointer; font-size:18px;">&times;</span>
+
+    <!-- Profile Header -->
+    <h2 style="margin:0; font-size:1.4rem;">{{ user.first_name }} {{ user.last_name }}</h2>
+    <span class="role-badge {{ session['role'] }}-role" style="display:inline-block; font-weight:600; margin-bottom:10px;">
+      {{ session['role'] | capitalize }}
+    </span>
+
+    <!-- Profile Information -->
+    <h3 style="margin:0; font-size:1.2rem; border-bottom:1px solid #e0e0e0; padding-bottom:5px;">Profile Information</h3>
+
+    <div style="display:flex; flex-direction:column; gap:6px;">
+      <label class="label" style="font-weight:500; font-size:0.9rem;">Full Name</label>
+      <input type="text" class="input" value="{{ user.first_name }} {{ user.middle_name }} {{ user.last_name }}" disabled style="width:100%; padding:6px; font-size:0.9rem; border-radius:4px; border:1px solid #ccc;">
+
+      <label class="label" style="font-weight:500; font-size:0.9rem;">Email Address</label>
+      <input type="text" class="input" value="{{ user.email }}" disabled style="width:100%; padding:6px; font-size:0.9rem; border-radius:4px; border:1px solid #ccc;">
+
+      <label class="label" style="font-weight:500; font-size:0.9rem;">Role</label>
+      <input type="text" class="input" value="{{ session['role'] | capitalize }}" disabled style="width:100%; padding:6px; font-size:0.9rem; border-radius:4px; border:1px solid #ccc;">
+
+      <label class="label" style="font-weight:500; font-size:0.9rem;">User ID</label>
+      <input type="text" class="input" value="{{ user.id }}" disabled style="width:100%; padding:6px; font-size:0.9rem; border-radius:4px; border:1px solid #ccc;">
+    </div>
+
+    <!-- Account Stats -->
+    <div style="margin-top:10px;">
+      <h3 style="font-size:1.1rem; margin-bottom:5px;">Account Statistics</h3>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <div style="flex:1; min-width:120px; background:#f4f4f4; padding:8px; border-radius:5px; text-align:center;">
+          <p class="stat-label" style="font-size:0.8rem; margin:0;">Member Since</p>
+          <p class="stat-value" style="margin:0; font-weight:600;">{{ user.created_at.strftime('%b %d, %Y') }}</p>
+        </div>
+        <div style="flex:1; min-width:120px; background:#f4f4f4; padding:8px; border-radius:5px; text-align:center;">
+          <p class="stat-label" style="font-size:0.8rem; margin:0;">Last Login</p>
+          <p class="stat-value" style="margin:0; font-weight:600;">{{ user.last_login.strftime('%b %d, %Y %H:%M') if user.last_login else 'N/A' }}</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- PROFILE MODAL SCRIPT -->
+<script>
+const modal = document.getElementById("profileModal");
+const closeBtn = modal.querySelector(".close-btn");
+
+function openProfile() {
+  modal.style.display = "flex";  
+  document.body.style.overflow = "hidden";
+}
+
+function closeProfile() {
+  modal.style.display = "none";  
+  document.body.style.overflow = "auto";
+}
+
+closeBtn.addEventListener("click", closeProfile);
+modal.addEventListener("click", (e) => {
+  if (e.target === modal) closeProfile();
+});
+</script>
+
+
+
+</body>
+</html>

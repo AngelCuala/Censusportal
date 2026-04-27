@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Create New Form | Census Portal</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style_dashboard.css') }}">
+  <style>
+    .form-builder-container {
+      background: #f8f8f8;
+      border-radius: 10px;
+      padding: 25px;
+      margin: 20px auto;
+      width: 80%;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    .form-builder-container h2 {
+      margin-bottom: 10px;
+    }
+    .question-box {
+      background: #ffffff;
+      padding: 15px;
+      border-radius: 8px;
+      margin-bottom: 15px;
+      border: 1px solid #ddd;
+      position: relative;
+    }
+    .question-box input[type="text"] {
+      width: 80%;
+      padding: 8px;
+      border: none;
+      border-bottom: 2px solid #ccc;
+      outline: none;
+      font-size: 16px;
+    }
+    .question-box select {
+      padding: 6px;
+      margin-left: 10px;
+    }
+    .question-actions {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+    }
+    .question-actions button {
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 18px;
+      color: #666;
+    }
+    .option-input {
+      display: flex;
+      align-items: center;
+      margin-top: 5px;
+    }
+    .option-input input[type="text"] {
+      width: 70%;
+      margin-left: 8px;
+      border: none;
+      border-bottom: 1px solid #ccc;
+      outline: none;
+    }
+    .add-option {
+      color: #007bff;
+      font-size: 14px;
+      cursor: pointer;
+      margin-top: 8px;
+      display: inline-block;
+    }
+    .add-question-btn {
+      background: black;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: block;
+      margin: 20px auto;
+    }
+    .create-btn {
+      background: #007bff;
+      color: white;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      cursor: pointer;
+      float: right;
+    }
+    .status {
+      font-size: 14px;
+      color: gray;
+      text-align: right;
+      margin-bottom: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="dashboard-container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <img src="{{ url_for('static', filename='logo.png') }}" class="side-logo" alt="Logo">
+      <h3>Census Portal</h3>
+      <a href="{{ url_for('dashboard_admin') }}">Dashboard</a>
+      <a href="{{ url_for('teams') }}">Teams</a>
+      <a href="{{ url_for('form_builder') }}" class="active">Form Builder</a>
+      <a href="{{ url_for('user_list') }}" class="active">User List</a>
+      <a href="{{ url_for('logout') }}" class="logout">Log Out</a>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <h2>Edit Census Form</h2>
+      <div class="status" id="saveStatus">All changes saved</div>
+
+      <div class="form-builder-container">
+        <input type="text" id="formTitle" placeholder="Form title" style="width:100%; padding:10px; font-size:18px;">
+        <input type="text" id="formDescription" placeholder="Form description" style="width:100%; padding:8px; margin-bottom:20px;">
+
+        <div id="questionList"></div>
+
+        <button class="add-question-btn" onclick="addQuestion()">+ Add Question</button>
+        <form id="createForm" method="POST" action="{{ url_for('submit_new_form') }}">
+        <input type="hidden" name="formData" id="formData">
+            </form>
+        <button class="create-btn" onclick="finalizeForm()">Save Form</button>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    let questionCount = 0;
+    let autoSaveTimer;
+    const saveStatus = document.getElementById('saveStatus');
+
+    // --- Question Creation ---
+    function addQuestion(qData = null) {
+      questionCount++;
+      const questionBox = document.createElement('div');
+      questionBox.classList.add('question-box');
+      questionBox.id = `question-${questionCount}`;
+      questionBox.innerHTML = `
+        <div class="question-actions">
+          <button onclick="deleteQuestion('${questionBox.id}')">&times;</button>
+        </div>
+        <input type="text" placeholder="Question ${questionCount}" class="question-text" value="${qData ? qData.questionText : ''}">
+        <select onchange="changeQuestionType('${questionBox.id}', this.value)">
+          <option value="short">Short Answer</option>
+          <option value="paragraph">Paragraph</option>
+          <option value="multiple">Multiple Choice</option>
+          <option value="checkbox">Checkboxes</option>
+          <option value="dropdown">Dropdown</option>
+        </select>
+        <div class="answer-area"></div>
+      `;
+      document.getElementById('questionList').appendChild(questionBox);
+      const type = qData ? qData.type : 'short';
+      questionBox.querySelector('select').value = type;
+      updateAnswerArea(questionBox.id, type, qData ? qData.options : []);
+    }
+
+    function deleteQuestion(id) {
+      document.getElementById(id).remove();
+      triggerAutoSave();
+    }
+
+    function changeQuestionType(id, type) {
+      updateAnswerArea(id, type);
+    }
+
+    function updateAnswerArea(id, type, options = []) {
+      const answerArea = document.querySelector(`#${id} .answer-area`);
+      answerArea.innerHTML = '';
+
+      if (type === 'short') {
+        answerArea.innerHTML = `<input type="text" disabled placeholder="Short answer text" style="margin-top:10px;">`;
+      } else if (type === 'paragraph') {
+        answerArea.innerHTML = `<textarea disabled placeholder="Paragraph text" style="margin-top:10px; width:100%;"></textarea>`;
+      } else {
+        options.forEach(opt => addOption(id, type, opt));
+        const addOptionBtn = document.createElement('span');
+        addOptionBtn.className = 'add-option';
+        addOptionBtn.innerText = '+ Add option';
+        addOptionBtn.onclick = () => addOption(id, type);
+        answerArea.appendChild(addOptionBtn);
+      }
+      triggerAutoSave();
+    }
+
+    function addOption(id, type, value = '') {
+      const answerArea = document.querySelector(`#${id} .answer-area`);
+      const optionDiv = document.createElement('div');
+      optionDiv.className = 'option-input';
+      if (type === 'multiple')
+        optionDiv.innerHTML = `<input type="radio" disabled><input type="text" placeholder="Option" value="${value}"/>`;
+      else if (type === 'checkbox')
+        optionDiv.innerHTML = `<input type="checkbox" disabled><input type="text" placeholder="Option" value="${value}"/>`;
+      else if (type === 'dropdown')
+        optionDiv.innerHTML = `<input type="text" placeholder="Dropdown option" value="${value}"/>`;
+      answerArea.insertBefore(optionDiv, answerArea.querySelector('.add-option'));
+    }
+
+    // --- Auto Save Logic ---
+    function getFormData() {
+      const title = document.getElementById('formTitle').value;
+      const description = document.getElementById('formDescription').value;
+      const questions = [];
+      document.querySelectorAll('.question-box').forEach(box => {
+        const questionText = box.querySelector('.question-text').value;
+        const type = box.querySelector('select').value;
+        const options = [];
+        box.querySelectorAll('.option-input input[type="text"]').forEach(opt => options.push(opt.value));
+        questions.push({ questionText, type, options });
+      });
+      return { title, description, questions };
+    }
+
+    function triggerAutoSave() {
+      clearTimeout(autoSaveTimer);
+      saveStatus.innerText = 'Saving...';
+      autoSaveTimer = setTimeout(saveForm, 1000);
+    }
+
+    function saveForm() {
+      const data = getFormData();
+      let forms = JSON.parse(localStorage.getItem('censusForms') || '[]');
+      const index = localStorage.getItem('currentFormIndex');
+
+      if (index !== null && forms[index]) forms[index] = data;
+      else forms.push(data);
+
+      localStorage.setItem('censusForms', JSON.stringify(forms));
+      localStorage.setItem('currentFormIndex', forms.length - 1);
+      saveStatus.innerText = 'All changes saved';
+    }
+
+    // --- Final Create Button ---
+    function finalizeForm() {
+      saveForm();
+      alert('Form created successfully!');
+      window.location.href = "{{ url_for('form_builder') }}";
+    }
+
+    // --- Load if Editing ---
+    window.onload = () => {
+      const index = localStorage.getItem('currentFormIndex');
+      const forms = JSON.parse(localStorage.getItem('censusForms') || '[]');
+      if (index !== null && forms[index]) {
+        const form = forms[index];
+        document.getElementById('formTitle').value = form.title;
+        document.getElementById('formDescription').value = form.description;
+        form.questions.forEach(q => addQuestion(q));
+      } else {
+        addQuestion();
+      }
+
+      document.addEventListener('input', triggerAutoSave);
+      document.addEventListener('change', triggerAutoSave);
+    };
+  </script>
+</body>
+</html>

@@ -1,0 +1,131 @@
+/* Main Content */
+.main {
+  flex: 1;
+  padding: 30px;
+  background: #f5f6fa;
+  min-height: 100vh;
+}
+
+body.form-builder-page {
+  font-family: 'Poppins', sans-serif;
+}
+
+
+/* Page Title */
+.page-title {
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+/* Grid Layout */
+.forms-container {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+@media screen and (min-width: 640px) {
+  .forms-container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media screen and (min-width: 1024px) {
+  .forms-container {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* Form Card */
+.form-card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 180px;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+  transition: box-shadow 0.2s ease;
+}
+
+.form-card:hover {
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.form-info {
+  margin-bottom: 20px;
+}
+
+.form-title {
+  font-weight: 600;
+  font-size: 18px;
+  color: #111827;
+  text-decoration: none;
+}
+
+.form-title:hover {
+  text-decoration: underline;
+}
+
+.form-description {
+  font-size: 14px;
+  color: #6b7280;
+  margin: 6px 0;
+}
+
+.view-submissions {
+  font-size: 13px;
+  color: #2563eb;
+  text-decoration: none;
+}
+
+.view-submissions:hover {
+  text-decoration: underline;
+}
+
+/* Actions */
+.form-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-start;
+}
+
+.edit-btn {
+  padding: 6px 12px;
+  background: #2563eb;
+  color: white;
+  border-radius: 6px;
+  text-decoration: none;
+  font-size: 13px;
+}
+
+.edit-btn:hover {
+  background: #1e40af;
+}
+
+.delete-btn {
+  padding: 6px 12px;
+  background: #ef4444;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.delete-btn:hover {
+  background: #b91c1c;
+}
+
+/* Empty State */
+.empty-state {
+  text-align: center;
+  color: #6b7280;
+  padding: 40px 0;
+  background: #fff;
+  border-radius: 12px;
+  border: 1px solid #e5e7eb;
+}

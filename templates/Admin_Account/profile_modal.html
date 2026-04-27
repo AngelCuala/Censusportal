@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Profile | Census Portal</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='profile.css') }}">
+</head>
+<body>
+  <div class="dashboard-container">
+    
+    <!-- Sidebar -->
+    {% include 'sidebar.html' %}
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <div class="profile-page">
+
+        <!-- Header -->
+        <div class="profile-header">
+          <h2>{{ user.first_name }} {{ user.last_name }}</h2>
+          <span class="role-badge {{ user.role }}">
+            {{ user.role|capitalize }}
+          </span>
+        </div>
+
+        <!-- Profile Information -->
+        <div class="profile-section">
+          <h3>Profile Information</h3>
+          <div class="field-group">
+            <label>Full Name</label>
+            <input type="text" value="{{ user.first_name }} {{ user.middle_name }} {{ user.last_name }}" disabled>
+          </div>
+          <div class="field-group">
+            <label>Email Address</label>
+            <input type="text" value="{{ user.email }}" disabled>
+          </div>
+          <div class="field-group">
+            <label>Role</label>
+            <input type="text" value="{{ user.role|capitalize }}" disabled>
+          </div>
+          <div class="field-group">
+            <label>User ID</label>
+            <input type="text" value="{{ user.id }}" disabled>
+          </div>
+          <a href="{{ url_for('edit_profile') }}" class="btn btn-primary">Edit Profile</a>
+        </div>
+
+        <!-- Account Statistics -->
+        <div class="profile-section">
+          <h3>Account Statistics</h3>
+          <div class="stats-grid">
+            <div class="stat-box">
+              <p class="stat-label">Member Since</p>
+              <p class="stat-value">{{ user.created_at.strftime('%b %d, %Y') }}</p>
+            </div>
+            <div class="stat-box">
+              <p class="stat-label">Last Login</p>
+              <p class="stat-value">{{ user.last_login.strftime('%b %d, %Y, %I:%M %p') if user.last_login else 'N/A' }}</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </main>
+
+  </div>
+</body>
+</html>

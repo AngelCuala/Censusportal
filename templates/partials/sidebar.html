@@ -1,0 +1,24 @@
+<aside class="sidebar">
+    <div class="logo-section">
+        <img src="{{ url_for('static', filename='logo.png') }}" class="sidebar-logo" alt="Logo">
+        <div class="portal-name">Census Portal</div>
+    </div>
+    <ul class="nav-links">
+        {% if session.get('role') == 'admin' %}
+            <li><a href="{{ url_for('dashboard_admin') }}">Dashboard</a></li>
+            <li><a href="{{ url_for('teams') }}">Teams</a></li>
+            <li><a href="{{ url_for('form_builder') }}">Form Builder</a></li>
+            <li><a href="{{ url_for('user_list') }}">User List</a></li>
+        {% elif session.get('role') == 'staff' %}
+            <li><a href="{{ url_for('dashboard_staff') }}">Dashboard</a></li>
+            <li><a href="{{ url_for('teams_staff') }}">Teams</a></li>
+            <li><a href="{{ url_for('form_builder_staff') }}">Form Builder</a></li>
+        {% elif session.get('role') == 'brgy_staff' %}
+            <li><a href="{{ url_for('dashboard_brgy') }}">Dashboard</a></li>
+            <li><a href="{{ url_for('form_builder_brgy') }}">Form Builder</a></li>
+        {% endif %}
+    </ul>
+    <div class="logout-section">
+        <a href="{{ url_for('logout') }}" class="logout-link">Log Out</a>
+    </div>
+</aside>

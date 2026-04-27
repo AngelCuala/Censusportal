@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Trash Bin</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='Admin/trash.css') }}">
+  <link href="https://cdn.jsdelivr.net/npm/lucide-static@0.261.0/dist/lucide.css" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='sidebar.css') }}">
+</head>
+<body>
+  <div class="layout">
+    <div class="dashboard-container">
+      {% include 'sidebar.html' %}
+
+      <div class="main">
+        <!-- Header -->
+        <div class="header">
+          <h2>Trash Bin</h2>
+          <p>Restore or permanently delete items</p>
+          <form action="{{ url_for('empty_trash') }}" method="POST" onsubmit="return confirm('Are you sure you want to empty the trash bin?');">
+            <button type="submit" class="empty-trash">Empty Trash</button>
+          </form>
+        </div>
+
+        <!-- Filters -->
+        <div class="filters">
+          <button class="filter-btn active" data-filter="all">All Items ({{ items|length }})</button>
+          <button class="filter-btn" data-filter="form">Forms ({{ items|selectattr('type','equalto','form')|list|length }})</button>
+          <button class="filter-btn" data-filter="user">Users ({{ items|selectattr('type','equalto','user')|list|length }})</button>
+        </div>
+
+        <!-- Items List -->
+        <div class="items-list">
+          {% if items %}
+            {% for item in items %}
+              <div class="item {{ item.type }}">
+                <div class="item-icon">
+                  {% if item.type == 'form' %}
+                    <div class="icon form">📄</div>
+                  {% else %}
+                    <div class="icon user">👤</div>
+                  {% endif %}
+                </div>
+                <div class="item-content">
+                  <div class="item-header">
+                    <h3>{{ item.name }}</h3>
+                    <span class="item-type">{{ item.type }}</span>
+                  </div>
+                  <p class="item-description">{{ item.description }}</p>
+                  <p class="item-meta">Deleted by {{ item.deletedBy }} • {{ item.deletedDate }}</p>
+                  <div class="item-actions">
+                    {% if item.type == 'user' %}
+                      <form action="{{ url_for('restore_user', user_id=item.id) }}" method="POST">
+                        <button type="submit" class="restore-btn">Restore</button>
+                      </form>
+                    {% elif item.type == 'team' %}
+                      <form action="{{ url_for('restore_team', trash_id=item.id) }}" method="POST">
+                        <button type="submit" class="restore-btn">Restore</button>
+                      </form>
+                    {% endif %}
+                    <form action="{{ url_for('permanent_delete', item_id=item.id) }}" method="POST"
+                          onsubmit="return confirm('Permanently delete this item?');">
+                      <button class="delete-btn">Delete</button>
+                    </form>
+                  </div>
+                </div>
+              </div>
+            {% endfor %}
+          {% else %}
+            <!-- Empty State Box -->
+            <div class="deleted-box empty-box" style="display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 40px; border: 1px solid #e2e8f0; border-radius: 12px; box-shadow: 0 2px 6px rgba(0,0,0,0.05);">
+              <div class="trash-icon" style="font-size: 48px; margin-bottom: 15px;">🗑</div>
+              <p style="font-size: 18px; color: #475569;">No deleted Responses</p>
+            </div>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

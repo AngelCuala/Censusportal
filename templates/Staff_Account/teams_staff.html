@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Teams | Staff</title>
+
+  <link rel="stylesheet" href="{{ url_for('static', filename='Staff/teams_staff.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='sidebar.css') }}">
+  <link href="https://cdn.jsdelivr.net/npm/lucide/dist/lucide.min.css" rel="stylesheet">
+</head>
+
+<body class="form-builder-page">
+  <div class="dashboard-container">
+
+    <!-- Your Sidebar -->
+    {% include 'sidebar_staff.html' %}
+
+    <!-- MAIN CONTENT -->
+    <main class="teams-container">
+
+<h1 class="page-title">My Team</h1>
+
+{% if team %}
+<section class="teams-grid">
+  <div class="team-card">
+    <div class="team-header">
+      <div class="team-icon"><i data-feather="users"></i></div>
+      <div>
+        <h3>{{ team.team_name }}</h3>
+        <p>Your assigned census team</p>
+      </div>
+    </div>
+
+    <div class="team-details">
+      <div class="detail-row">
+        <span>Your Role</span>
+        <span class="badge">{{ team.team_name }}
+        </span>
+      </div>
+
+      <div class="detail-row">
+        <span>Members</span>
+        <span>{{ members|length }}</span>
+      </div>
+    </div>
+  </div>
+</section>
+{% else %}
+<p>You are not assigned to any team.</p>
+{% endif %}
+
+{% if team %}
+<section class="members-card">
+  <header class="members-header">
+    <h3>{{ team.team_name }} Members</h3>
+    <p>Your team members and their roles</p>
+  </header>
+
+<div class="members-list">
+
+{% for m in members %}
+<div class="member-row">
+  <div class="member-info">
+    <div class="avatar">{{ m.first_name[0] }}</div>
+    <div>
+      <p class="name">{{ m.first_name }} {{ m.last_name }}</p>
+      <p class="email">{{ m.email }}</p>
+    </div>
+  </div>
+
+  <div class="member-actions">
+    <span class="badge {% if m.team_role == 'leader' %}lead{% endif %}">
+      {{ m.team_role|capitalize }}
+    </span>
+  </div>
+</div>
+{% endfor %}
+
+</div>
+
+
+  </div>
+</section>
+{% endif %}
+
+    </main>
+
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/lucide/dist/lucide.min.js"></script>
+  <script> lucide.replace() </script>
+</body>
+</html>

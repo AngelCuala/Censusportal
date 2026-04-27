@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>{{ title or "Census Portal" }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style_dashboard.css') }}">
+</head>
+
+<body>
+  <div class="dashboard-container">
+
+    {% include 'components/sidebar_staff.html' %}
+
+    <main class="main-content">
+      {% block content %}{% endblock %}
+    </main>
+
+  </div>
+</body>
+</html>

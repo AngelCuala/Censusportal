@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ form.title }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style_dashboard.css') }}">
+</head>
+<body>
+
+<div class="main-content" style="padding: 20px;">
+    <h2>{{ form.title }}</h2>
+    <p>{{ form.description }}</p>
+
+    <form action="/submit-form/{{ form.id }}" method="POST">
+
+        <label>Name of Resident:</label>
+        <input type="text" name="resident_name" required class="input">
+
+        <!-- Add more census questions here -->
+
+        <button type="submit" class="btn">Submit Form</button>
+    </form>
+</div>
+
+</body>
+</html>

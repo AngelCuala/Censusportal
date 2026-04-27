@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Profile</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style_dashboard.css') }}">
+      <style>
+    .admin-btn, .add-team-btn {
+      background-color: #586BFF;
+      color: white;
+      text-decoration: none;
+      padding: 10px 18px;
+      border-radius: 30px;
+      font-weight: 600;
+      transition: background 0.2s;
+    }
+
+    .admin-btn:hover, .add-team-btn:hover {
+      background-color: #586BFF;
+    }
+  </style>
+</head>
+<body>
+  <div class="dashboard-container">
+    <aside class="sidebar">
+      <img src="{{ url_for('static', filename='logo.png') }}" class="side-logo" alt="Logo">
+      <h3>Census Portal</h3>
+      <a href="{{ url_for('dashboard_brgy') }}">Dashboard</a>
+      <a href="{{ url_for('form_list_brgy') }}">Form List</a>
+      <a href="{{ url_for('logout') }}" class="logout">Log Out</a>
+    </aside>
+
+    <main class="main-content">
+      <div class="header">
+        <h2>Staff Profile</h2>
+        <a class="admin-btn" href="{{ url_for('dashboard_brgy') }}">Back</a>
+      </div>
+
+      <div class="profile-form">
+        <div class="form-left">
+          <div class="photo-box"></div>
+        </div>
+        <div class="form-right">
+          <label>First Name</label>
+          <input type="text" placeholder="First Name">
+          <label>Middle Name</label>
+          <input type="text" placeholder="Middle Name">
+          <label>Last Name</label>
+          <input type="text" placeholder="Last Name">
+          <label>Email</label>
+          <input type="email" placeholder="Email">
+          <label>Address</label>
+          <input type="text" placeholder="Address">
+          <label>Phone Number</label>
+          <input type="text" placeholder="Phone Number">
+          <button class="update-btn">Update</button>
+        </div>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

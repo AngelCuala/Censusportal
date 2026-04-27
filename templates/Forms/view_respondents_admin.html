@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Respondents | Census Portal</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='Staff/view_respondents.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='sidebar.css') }}">
+</head>
+<body class="forms-page">
+
+<div class="dashboard-container">
+    {% include 'sidebar.html' %}
+    <main class="main-content-area">
+        <div class="page-header">
+            <h2>Respondents List</h2>
+            <p>View and manage all collected respondent information</p>
+        </div>
+        <!-- Filters -->
+        <div class="barangay-filter">
+            <label for="barangaySelect">Filter by Barangay:</label>
+            <select id="barangaySelect">
+                <option value="all">All Barangays</option>
+        <!-- FILTER BY BARANGAY -->
+    <option value="all">All Barangays</option>
+    <option value="Barangay Zone I">Barangay Zone I</option>
+    <option value="Barangay Zone II">Barangay Zone II</option>
+    <option value="Barangay Zone III">Barangay Zone III</option>
+    <option value="Barangay Zone IV">Barangay Zone IV</option>
+    <option value="Barangay Zone V">Barangay Zone V</option>
+    <option value="Barangay Zone VI">Barangay Zone VI</option>
+    <option value="Barangay Zone VII">Barangay Zone VII</option>
+    <option value="Barangay Zone VIII">Barangay Zone VIII</option>
+    <option value="De La Paz">De La Paz</option>
+    <option value="San Antonio">San Antonio</option>
+    <option value="San Buenaventura">San Buenaventura</option>
+    <option value="San Diego">San Diego</option>
+    <option value="San Isidro">San Isidro</option>
+    <option value="San Jose">San Jose</option>
+    <option value="San Juan">San Juan</option>
+    <option value="San Luis">San Luis</option>
+    <option value="San Pablo">San Pablo</option>
+    <option value="San Pedro">San Pedro</option>
+    <option value="San Rafael">San Rafael</option>
+    <option value="San Roque">San Roque</option>
+    <option value="San Salvador">San Salvador</option>
+    <option value="Santo Domingo">Santo Domingo</option>
+    <option value="Santo Tomas">Santo Tomas</option>
+  </select>
+</div>
+
+        <div class="search-container">
+            <label for="searchInput">Search by Name:</label>
+            <input type="text" id="searchInput" placeholder="Enter name..." style="padding:5px; width:250px;">
+        </div>
+
+        <!-- Tabs -->
+        <div class="tabs">
+            <div class="tab-button active" data-tab="general">General Info</div>
+            <div class="tab-button" data-tab="employment">Employment Info</div>
+            <div class="tab-button" data-tab="youth">Youth Info</div>
+            <div class="tab-button" data-tab="youth_org">Youth Member Org</div>
+            <div class="tab-button" data-tab="children">Children Info</div>
+        </div>
+
+        <!-- GENERAL INFO -->
+        <div id="general" class="tab-content active">
+            <table class="respondents-table">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>DOB</th>
+                        <th>Age</th>
+                        <th>Sex</th>
+                        <th>House No.</th>
+                        <th>Street</th>
+                        <th>Barangay</th>
+                        <th>Religion</th>
+                        <th>Other Religion</th>
+                        <th>Contact No.</th>
+                        <th>Date of Interview</th>
+                        <th>Interviewed By</th>
+                        <th>Position</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for r in respondents %}
+                    <tr data-barangay="{{ r.barangay }}">
+                        <td>{{ r.last_name }} {{ r.first_name }} {{ r.middle_name }} {{ r.ext_name }}</td>
+                        <td>{{ r.dob }}</td>
+                        <td>{{ r.age }}</td>
+                        <td>{{ r.sex }}</td>
+                        <td>{{ r.house_no }}</td>
+                        <td>{{ r.street_name }}</td>
+                        <td>{{ r.barangay }}</td>
+                        <td>{{ r.religion }}</td>
+                        <td>{{ r.other_religion }}</td>
+                        <td>{{ r.contact_no }}</td>
+                        <td>{{ r.date_of_interview }}</td>
+                        <td>{{ r.interviewed_by_name }}</td>
+                        <td>{{ r.interviewed_by_position }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <!-- EMPLOYMENT INFO -->
+        <div id="employment" class="tab-content">
+            <table class="respondents-table">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Job Type</th>
+                        <th>Occupation</th>
+                        <th>Employer</th>
+                        <th>Employment Status</th>
+                        <th>Contract Type</th>
+                        <th>Work Place Luisiana</th>
+                        <th>Work Place Other</th>
+                        <th>Other Work Place Text</th>
+                        <th>Monthly Income</th>
+                        <th>Underemployed Reason</th>
+                        <th>Unemployed Reason</th>
+                        <th>Unemployed Other</th>
+                        <th>OFW Current</th>
+                        <th>OFW Former</th>
+                        <th>OFW Country</th>
+                        <th>OFW Occupation</th>
+                        <th>OFW Contract Period</th>
+                        <th>OFW Return Abroad</th>
+                        <th>OFW Peso Interest</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for r in respondents %}
+                    <tr data-barangay="{{ r.barangay }}">
+                        <td>{{ r.last_name }} {{ r.first_name }}</td>
+                        <td>{{ r.job_type }}</td>
+                        <td>{{ r.occupation }}</td>
+                        <td>{{ r.employer }}</td>
+                        <td>{{ r.employment_status }}</td>
+                        <td>{{ r.contract_type }}</td>
+                        <td>{{ 'Yes' if r.work_place_luisiana else 'No' }}</td>
+                        <td>{{ 'Yes' if r.work_place_other else 'No' }}</td>
+                        <td>{{ r.work_place_other_text }}</td>
+                        <td>{{ r.monthly_income }}</td>
+                        <td>{{ r.underemployed_Reason }}</td>
+                        <td>{{ r.unemployed_reason }}</td>
+                        <td>{{ r.unemployed_other }}</td>
+                        <td>{{ 'Yes' if r.ofw_current else 'No' }}</td>
+                        <td>{{ 'Yes' if r.ofw_former else 'No' }}</td>
+                        <td>{{ r.ofw_country }}</td>
+                        <td>{{ r.ofw_occupation }}</td>
+                        <td>{{ r.ofw_contract_period }}</td>
+                        <td>{{ r.ofw_return_abroad }}</td>
+                        <td>{{ r.ofw_peso_interest }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <!-- YOUTH INFO -->
+        <div id="youth" class="tab-content">
+            <table class="respondents-table">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Last Grade</th>
+                        <th>Reason Leaving School</th>
+                        <th>Other Reason</th>
+                        <th>ALS Interest</th>
+                        <th>Voter Status</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for y in youth_profiles %}
+                    <tr>
+                        <td>{{ y.respondent.last_name }} {{ y.respondent.first_name }}</td>
+                        <td>{{ y.last_grade }}</td>
+                        <td>{{ y.reason_leaving_school }}</td>
+                        <td>{{ y.other_reason }}</td>
+                        <td>{{ y.als_interest }}</td>
+                        <td>{{ y.voter_status }}</td>
+                        <td>{{ y.status }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <!-- YOUTH MEMBER ORG -->
+        <div id="youth_org" class="tab-content">
+            <table class="respondents-table">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Member Org</th>
+                        <th>Org Name</th>
+                        <th>Org Interest</th>
+                        <th>SK Suggestion</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for y in youth_profiles if y.member_org == 'Yes' %}
+                    <tr>
+                        <td>{{ y.respondent.last_name }} {{ y.respondent.first_name }}</td>
+                        <td>{{ y.member_org }}</td>
+                        <td>{{ y.org_name }}</td>
+                        <td>{{ y.org_interest }}</td>
+                        <td>{{ y.sk_suggestion }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <!-- CHILDREN INFO -->
+        <div id="children" class="tab-content">
+            <table class="respondents-table">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Age</th>
+                        <th>Sex</th>
+                        <th>Has Birth Certificate</th>
+                        <th>Immunization Status</th>
+                        <th>Attends School</th>
+                        <th>School Name</th>
+                        <th>Grade Level</th>
+                        <th>Health Problems</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for c in children_profiles %}
+                    <tr>
+                        <td>{{ c.last_name }} {{ c.first_name }}</td>
+                        <td>{{ c.age }}</td>
+                        <td>{{ c.sex }}</td>
+                        <td>{{ 'Yes' if c.has_birth_cert else 'No' }}</td>
+                        <td>{{ c.immunization_status }}</td>
+                        <td>{{ 'Yes' if c.attends_school else 'No' }}</td>
+                        <td>{{ c.school_name }}</td>
+                        <td>{{ c.grade_level }}</td>
+                        <td>{{ c.health_problems }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+    </main>
+</div>
+
+<script>
+// Tabs
+const tabButtons = document.querySelectorAll('.tab-button');
+const tabContents = document.querySelectorAll('.tab-content');
+tabButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+        tabButtons.forEach(b => b.classList.remove('active'));
+        tabContents.forEach(c => c.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById(btn.dataset.tab).classList.add('active');
+
+        // Reset search and filter when switching tabs
+        searchInput.value = '';
+        barangaySelect.value = 'all';
+        filterTable();
+    });
+});
+
+// Search & Barangay filter
+const searchInput = document.getElementById('searchInput');
+const barangaySelect = document.getElementById('barangaySelect');
+
+function filterTable() {
+    const query = searchInput.value.toLowerCase();
+    const selectedBrgy = barangaySelect.value;
+    const activeRows = document.querySelectorAll('.tab-content.active table tbody tr');
+
+    activeRows.forEach(row => {
+        const nameCell = row.cells[1]; // Second column is the Name column
+        const name = nameCell.textContent.toLowerCase();
+        const brgy = row.dataset?.barangay || '';
+
+        if ((name.includes(query)) && (selectedBrgy === 'all' || brgy === selectedBrgy)) {
+            row.style.display = '';
+        } else {
+            row.style.display = 'none';
+        }
+    });
+}
+
+searchInput.addEventListener('input', filterTable);
+barangaySelect.addEventListener('change', filterTable);
+</script>
+
+
+</body>
+</html>

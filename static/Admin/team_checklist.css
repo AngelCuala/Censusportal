@@ -1,0 +1,53 @@
+/* Checklist container */
+.checkbox-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px;
+  background: #f8f9fc;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+  max-height: 260px;
+  overflow-y: auto;
+}
+
+/* Each checkbox item */
+.checkbox-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 4px;
+  font-size: 14px;
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+/* Hover effect */
+.checkbox-item:hover {
+  background: #eef2ff;
+}
+
+/* Make checkbox slightly bigger */
+.checkbox-item input[type="checkbox"] {
+  transform: scale(1.2);
+  cursor: pointer;
+}
+
+/* Centering main content */
+.main-content {
+  display: flex;
+  justify-content: center; /* horizontal center */
+  align-items: center;     /* vertical center */
+  min-height: 100vh;       /* full viewport height */
+  padding: 1rem;           /* small padding to avoid overflow */
+}
+
+/* Form box styling */
+.team-form-box {
+  width: 100%;
+  max-width: 500px; /* adjust as needed */
+  padding: 2rem;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+}

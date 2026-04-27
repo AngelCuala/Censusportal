@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Available Forms</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f7f7f7;
+            padding: 20px;
+        }
+        .container {
+            max-width: 900px;
+            margin: auto;
+        }
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px #ddd;
+            margin-bottom: 20px;
+        }
+        .form-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px;
+            border-bottom: 1px solid #eee;
+        }
+        .btn {
+            padding: 8px 14px;
+            background: royalblue;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Available Census Forms</h2>
+
+    <div class="card">
+        {% for form in forms %}
+        <div class="form-row">
+            <div>
+                <strong>{{ form[1] }}</strong><br>
+                <small>{{ form[3] }}</small>
+            </div>
+            <a href="/form/{{ form[0] }}" class="btn">Answer Form</a>
+        </div>
+        {% endfor %}
+        
+        {% if forms|length == 0 %}
+        <p style="text-align:center; color:#777;">No forms available yet.</p>
+        {% endif %}
+    </div>
+</div>
+
+</body>
+</html>

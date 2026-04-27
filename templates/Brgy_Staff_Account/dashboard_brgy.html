@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Census Portal - Staff Dashboard</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style_dashboard_brgy.css') }}">
+</head>
+<body>
+  {% extends "base.html" %}
+{% block title %}Barangay Dashboard — Census Portal{% endblock %}
+{% block body %}
+  <div class="dashboard-container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <img src="{{ url_for('static', filename='logo.png') }}" class="side-logo" alt="Logo">
+      <h3>Census Portal</h3>
+      <a href="{{ url_for('dashboard_brgy') }}" class="active">Home</a>
+      <a href="{{ url_for('form_list_brgy') }}">Form List</a>
+      <a href="{{ url_for('logout') }}" class="logout">Log Out</a>
+    </aside>
+
+    <!-- Main content -->
+    <main class="main-content">
+      <div class="header">
+        <h2>WELCOME STAFF!</h2>
+        <a href="{{ url_for('profile') }}" class="profile-button">Staff</a>
+      </div>
+
+      <div class="task-section">
+        <h3>Tasks:</h3>
+        <div class="task-list">
+          {% for task in tasks %}
+          <div class="task-item">
+            <span>{{ task }}</span>
+            {% if loop.first %}
+              <span class="star">⭐</span>
+            {% endif %}
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+
+      <div class="pending-section">
+        <h3>Pending...</h3>
+        <div class="pending-list">
+          {% for p in pending %}
+          <div class="pending-item">{{ p }}</div>
+          {% endfor %}
+        </div>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

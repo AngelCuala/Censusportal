@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Answer Form</title>
+</head>
+<body>
+  <h1>{{ form.title if form else "Untitled Form" }}</h1>
+  <p>{{ form.description if form else "" }}</p>
+
+  <form method="POST" action="{{ url_for('submit_form_response') }}">
+    {% if form and form.questions %}
+      {% for q in form.questions %}
+        <div>
+          <label>{{ q.question_text }}</label><br>
+
+          {% if q.question_type == "short" %}
+            <input type="text" name="q{{ q.id }}"><br>
+          {% elif q.question_type == "paragraph" %}
+            <textarea name="q{{ q.id }}"></textarea><br>
+          {% elif q.options %}
+            {% for opt in q.options %}
+              <input type="{{ "checkbox" if q.question_type == "multiple" else "radio" }}"
+                     name="q{{ q.id }}{% if q.question_type == "multiple" %}[]{% endif %}"
+                     value="{{ opt }}">
+              {{ opt }}<br>
+            {% endfor %}
+          {% endif %}
+        </div>
+        <br>
+      {% endfor %}
+    {% endif %}
+
+    <input type="hidden" name="form_id" value="{{ form.id if form else '' }}">
+    <button type="submit">Submit</button>
+  </form>
+</body>
+</html>

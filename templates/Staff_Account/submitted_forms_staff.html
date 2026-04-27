@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Submitted Forms | Census Portal</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style_dashboard.css') }}">
+  <style>
+    .content-box {
+      background: #f4f4f4;
+      padding: 20px;
+      border-radius: 8px;
+      width: 85%;
+      margin: 20px auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: white;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    th, td {
+      border: 1px solid #ddd;
+      padding: 10px;
+      text-align: left;
+    }
+
+    th {
+      background: #f1f1f1;
+    }
+
+    .back-btn {
+      background: black;
+      color: white;
+      padding: 8px 16px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      margin-bottom: 15px;
+    }
+
+    /* Header with title + dropdown */
+    .form-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    /* Dropdown styles */
+    .dropdown-container {
+      position: relative;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .dropdown-btn {
+      background: #007bff;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      padding: 6px 12px;
+      cursor: pointer;
+      font-weight: 500;
+    }
+
+    .dropdown-list {
+      display: none;
+      position: absolute;
+      top: 100%;
+      right: 0;
+      background-color: white;
+      min-width: 160px;
+      box-shadow: 0px 4px 8px rgba(0,0,0,0.2);
+      border-radius: 5px;
+      z-index: 1;
+      margin-top: 5px;
+      overflow: hidden;
+    }
+
+    .dropdown-list button {
+      width: 100%;
+      background: white;
+      border: none;
+      text-align: left;
+      padding: 10px;
+      cursor: pointer;
+    }
+
+    .dropdown-list button:hover {
+      background-color: #f1f1f1;
+    }
+  </style>
+</head>
+<body>
+  <div class="dashboard-container">
+    <aside class="sidebar">
+      <img src="{{ url_for('static', filename='logo.png') }}" class="side-logo" alt="Logo">
+      <h3>Census Portal</h3>
+      <a href="{{ url_for('dashboard_staff') }}">Dashboard</a>
+      <a href="{{ url_for('teams_staff') }}">Teams</a>
+      <a href="{{ url_for('form_builder_staff') }}" class="active">Form Builder</a>
+      <a href="{{ url_for('logout') }}" class="logout">Log Out</a>
+    </aside>
+
+    <main class="main-content">
+      <button class="back-btn" onclick="goBack()">← Back</button>
+
+      <div class="content-box">
+        <div class="form-header">
+          <h4>2025 Census Form</h4>
+          <div class="dropdown-container">
+            <button class="dropdown-btn" onclick="toggleDropdown()">Barangay ▼</button>
+            <div class="dropdown-list" id="dropdownList">
+              <button onclick="selectBarangay('San Antonio')">San Antonio</button>
+              <button onclick="selectBarangay('San Pedro')">San Pedro</button>
+              <button onclick="selectBarangay('San Isidro')">San Isidro</button>
+              <button onclick="selectBarangay('San Jose')">San Jose</button>
+            </div>
+          </div>
+        </div>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Age</th>
+              <th>Sex</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="submissionTable"></tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    function goBack() {
+      window.location.href = "{{ url_for('form_builder_staff') }}";
+    }
+
+    // Toggle dropdown visibility
+    function toggleDropdown() {
+      const list = document.getElementById('dropdownList');
+      list.style.display = list.style.display === 'block' ? 'none' : 'block';
+    }
+
+    // Select barangay
+    function selectBarangay(name) {
+      document.querySelector('.dropdown-btn').textContent = name + ' ▼';
+      document.getElementById('dropdownList').style.display = 'none';
+    }
+
+    // Close dropdown when clicking outside
+    window.onclick = function(event) {
+      if (!event.target.matches('.dropdown-btn')) {
+        const list = document.getElementById('dropdownList');
+        if (list && list.style.display === 'block') {
+          list.style.display = 'none';
+        }
+      }
+    }
+
+    // Load saved submissions
+    function loadSubmissions() {
+      const forms = JSON.parse(localStorage.getItem('censusForms') || '[]');
+      const index = localStorage.getItem('currentFormIndex');
+      const form = forms[index];
+      const table = document.getElementById('submissionTable');
+      table.innerHTML = '';
+
+      if (!form || !form.submissions || form.submissions.length === 0) {
+        table.innerHTML = '<tr><td colspan="4" style="text-align:center; color:gray;">No submissions yet</td></tr>';
+        return;
+      }
+
+      form.submissions.forEach(sub => {
+        const row = document.createElement('tr');
+        row.innerHTML = `
+          <td>${sub.name}</td>
+          <td>${sub.age}</td>
+          <td>${sub.sex}</td>
+          <td>${sub.status}</td>
+        `;
+        table.appendChild(row);
+      });
+    }
+
+    loadSubmissions();
+  </script>
+</body>
+</html>

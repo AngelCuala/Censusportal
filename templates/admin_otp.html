@@ -1,0 +1,37 @@
+<!-- templates/admin_otp.html -->
+{% extends "base.html" %}
+{% block title %}Admin OTP — Census Portal{% endblock %}
+{% block body %}
+<div class="container" style="max-width:420px; margin-top:48px;">
+  <img src="{{ url_for('static', filename='logo.png') }}" alt="logo" style="width:70px;">
+  <h2>Admin two-factor</h2>
+
+  {% if info %}
+    <div class="flash success">{{ info }}</div>
+  {% endif %}
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      {% for category, msg in messages %}
+        <div class="flash {{ 'error' if category == 'error' else 'success' }}">{{ msg }}</div>
+      {% endfor %}
+    {% endif %}
+  {% endwith %}
+
+  <p class="muted">An OTP was sent to <strong>{{ masked_email or email }}</strong>. Enter it below to continue.</p>
+
+  <form method="POST" action="{{ url_for('admin_verify_otp') }}" style="margin-top:14px; display:flex; flex-direction:column; gap:10px;">
+    <input type="hidden" name="email" value="{{ email }}">
+    <label>One-Time Password</label>
+    <input name="otp" type="text" inputmode="numeric" pattern="\d{4,6}" required placeholder="XXXXXX" style="padding:10px; border-radius:6px; border:1px solid #ddd;">
+    <div style="display:flex; gap:8px;">
+      <button type="submit" style="flex:1; padding:10px; background:#1a73e8; color:#fff; border:none; border-radius:6px;">Verify OTP</button>
+      <form method="POST" action="{{ url_for('admin_send_otp') }}" style="margin:0;">
+        <input type="hidden" name="email" value="{{ email }}">
+        <button type="submit" style="padding:10px; background:#eee; border:1px solid #ddd; border-radius:6px;">Resend</button>
+      </form>
+    </div>
+  </form>
+
+  <p class="muted" style="margin-top:12px;">Didn't receive the email? Check spam or click resend.</p>
+</div>
+{% endblock %}

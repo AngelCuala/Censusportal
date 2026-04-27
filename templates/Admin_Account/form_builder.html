@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Form Builder | Census Portal</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='sidebar.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='Admin/form_builder.css') }}">
+</head>
+<body class="form-builder-page">
+    <div class="dashboard-container">
+    <!-- Sidebar -->
+    {% include 'sidebar.html' %}
+
+  <!-- Main content -->
+  <div class="main">
+
+    <!-- Topbar -->
+    <header class="topbar">
+      <h1>Form Builder</h1>
+      <div class="profile-mini">
+        <div class="avatar-sm">A</div>
+        <span>Admin User</span>
+      </div>
+    </header>
+
+    <!-- Forms Grid -->
+    <main class="main-content">
+      <h2 class="page-title">Census Form Builder</h2>
+
+      <div class="forms-container">
+        {% if forms|length == 0 %}
+        <div class="empty-state">
+          <p>No forms available. Admin cannot create new forms.</p>
+        </div>
+        {% else %}
+        {% for form in forms %}
+        <div class="form-card">
+          <!-- Form Info -->
+          <div class="form-info">
+            <a href="{{ url_for('edit_form', form_id=form.id) }}" class="form-title">
+              {{ form.form_title }}
+            </a>
+            <p class="form-description">{{ form.form_description or "No description" }}</p>
+            <a href="{{ url_for('submitted_forms', form_id=form.id) }}" class="view-submissions">
+              View Submissions
+            </a>
+          </div>
+
+          <!-- Actions -->
+          <div class="form-actions">
+            <a href="{{ url_for('edit_form', form_id=form.id) }}" class="edit-btn">Edit</a>
+            <form method="POST" action="{{ url_for('delete_form', form_id=form.id) }}">
+              <button type="submit" class="delete-btn">Delete</button>
+            </form>
+          </div>
+        </div>
+        {% endfor %}
+        {% endif %}
+      </div>
+    </main>
+    </div>
+  </div>
+</body>
+</html>

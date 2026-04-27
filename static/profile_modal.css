@@ -1,0 +1,120 @@
+/* ---------------- Dashboard Container ---------------- */
+.dashboard-container {
+    display: flex;
+    min-height: 100vh; /* full screen height */
+}
+
+/* ---------------- Main Content ---------------- */
+.main-content {
+    flex: 1; /* take remaining space next to sidebar */
+    padding: 40px 20px; /* space inside content */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start; /* start from top */
+    box-sizing: border-box;
+}
+
+/* If sidebar is fixed, add left margin */
+.main-content {
+    margin-left: 240px; /* adjust to your sidebar width */
+}
+
+/* Optional: prevent content from going under header (if fixed header) */
+body, html {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+}
+
+
+/* Header */
+.header {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.header h2 {
+    margin: 0;
+    font-size: 1.5rem;
+}
+
+.back-btn {
+    display: inline-block;
+    padding: 6px 10px;
+    border-radius: 5px;
+    background: #817474;
+    color: #000000;
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: background 0.3s ease;
+}
+
+.back-btn:hover {
+    background: #e0e0e0;
+}
+
+/* ---------------- Profile Form Box ---------------- */
+.profile-form {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    max-width: 400px;
+    width: 200%;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+/* Form Heading */
+.profile-form h2 {
+    margin: 0;
+    font-size: 1.4rem;
+    border-bottom: 1px solid #e0e0e0;
+    padding-bottom: 10px;
+}
+
+/* Labels and Inputs */
+.profile-form label {
+    font-weight: 500;
+    font-size: 0.9rem;
+}
+
+.profile-form input {
+    width: 100%;
+    padding: 6px 8px;
+    font-size: 0.9rem;
+    border-radius: 4px;
+    border: 1px solid #ccc;
+}
+
+/* Save Button */
+.profile-form button.update-btn {
+    padding: 8px 12px;
+    border-radius: 5px;
+    background: #586BFF;
+    color: white;
+    border: none;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: background 0.3s ease;
+    margin-top: 8px;
+}
+
+.profile-form button.update-btn:hover {
+    background: #4654d1;
+}
+
+/* ---------------- Responsive ---------------- */
+@media (max-width: 450px) {
+    .profile-form {
+        width: 90%;
+    }
+    .main-content {
+        margin-left: 0;
+    }
+}

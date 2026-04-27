@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Form Builder | Census Portal</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='Staff/form_list_staff.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='sidebar.css') }}">
+</head>
+<body class="form-builder-page">
+  <div class="dashboard-container">
+
+    <!-- Sidebar -->
+    {% include 'sidebar_staff.html' %}
+
+    <!-- MAIN CONTENT FIXED -->
+    <div class="main-content-area">
+      <header class="topbar">
+        <h1>Home</h1>
+        <div class="profile-mini">
+            <div class="avatar-sm" onclick="openProfile()" style="cursor:pointer;">S</div>
+            <span class="profile-name" style="cursor: pointer;" onclick="openProfile()">Staff User</span>
+        </div>
+      </header>
+
+    <!-- Main content -->
+    <div class="main">
+
+      <!-- Forms Grid -->
+  <div class="form-container">
+    <h1>Community Profile Survey Form</h1>
+    <h2>Part 1 – Section A: General Information</h2>
+
+    <form action="#" method="POST">
+
+      <label>Name of Respondent</label>
+      <div class="input-group">
+        <input type="text" placeholder="Last Name" name="last_name" required>
+        <input type="text" placeholder="First Name" name="first_name" required>
+        <input type="text" placeholder="Middle Name" name="middle_name">
+        <input type="text" placeholder="Extension (Jr., Sr., etc.)" name="ext_name">
+      </div>
+
+      <label>Address</label>
+      <input type="text" placeholder="House No." name="house_no" required>
+      <input type="text" placeholder="Street Name" name="street_name" required>
+      <input type="text" placeholder="Barangay" name="barangay" required>
+
+      <label>Religion</label>
+      <div class="checkbox-group">
+        <label><input type="radio" name="religion" value="Roman Catholic"> Roman Catholic</label>
+        <label><input type="radio" name="religion" value="Aglipayan"> Aglipayan</label>
+        <label><input type="radio" name="religion" value="Iglesia ni Cristo"> Iglesia ni Cristo</label>
+        <label><input type="radio" name="religion" value="Islam"> Islam (Muslim)</label>
+        <label><input type="radio" name="religion" value="Christian"> Christian (Evangelical/Born Again/Baptist/Pentecostal/Methodist)</label>
+        <label><input type="radio" name="religion" value="Jehovahs Witness"> Jehovah's Witness</label>
+        <label><input type="radio" name="religion" value="Seventh-day Adventist"> Seventh-day Adventist</label>
+        <label><input type="radio" name="religion" value="Others"> Others: <input type="text" name="religion_others"></label>
+      </div>
+
+      <div class="two-col">
+        <div>
+          <label>Contact Number</label>
+          <input type="text" name="contact_no">
+        </div>
+
+        <div>
+          <label>Date of Interview</label>
+          <input type="date" name="interview_date">
+        </div>
+      </div>
+
+      <h3>Interviewed By</h3>
+      <label>Name</label>
+      <input type="text" name="interviewer_name">
+
+      <label>Position</label>
+      <input type="text" name="interviewer_position">
+
+      <h2>Family Members</h2>
+      <table class="family-table">
+        <thead>
+          <tr>
+            <th>Last Name</th>
+            <th>First Name</th>
+            <th>Middle Name</th>
+            <th>Ext</th>
+            <th>Age</th>
+            <th>Civil Status</th>
+            <th>Relationship</th>
+            <th>Whereabouts</th>
+            <th>Sector/Status</th>
+            <th>Cellphone No.</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- Repeatable Rows -->
+          <tr>
+            <td><input type="text" name="fm_last_name[]"></td>
+            <td><input type="text" name="fm_first_name[]"></td>
+            <td><input type="text" name="fm_middle_name[]"></td>
+            <td><input type="text" name="fm_ext[]"></td>
+            <td><input type="number" name="fm_age[]"></td>
+            <td><input type="text" name="fm_civil_status[]"></td>
+            <td><input type="text" name="fm_relationship[]"></td>
+            <td><input type="text" name="fm_whereabouts[]"></td>
+            <td><input type="text" name="fm_sector_status[]"></td>
+            <td><input type="text" name="fm_contact[]"></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <button type="button" class="add-row">+ Add Family Member</button>
+
+  <h2>Personal Information</h2>
+
+  <label>Full Name:</label>
+  <input type="text" name="fullname" placeholder="Last Name, First Name, Middle Name, Ext. Name" required>
+
+  <label>Date of Birth:</label>
+  <input type="date" name="dob" required>
+
+  <label>Edad:</label>
+  <input type="number" name="age">
+
+  <label>Huling Natapos na Baitang / Antas ng Pag-aaral:</label>
+  <select name="education">
+    <option value="Elementary Graduate">Elementary Graduate</option>
+    <option value="High School Graduate">High School Graduate</option>
+    <option value="College Level">College Level</option>
+    <option value="College Graduate">College Graduate</option>
+    <option value="Vocational">Vocational/Technical</option>
+    <option value="Others">Others</option>
+  </select>
+
+  <label>Kung Others, ilagay:</label>
+  <input type="text" name="education_others">
+
+  <label>Dahilan ng Pagkatigil sa Pag-aaral:</label>
+  <div>
+    <input type="checkbox" name="reason_stop[]" value="Pinansyal"> Pinansyal
+    <input type="checkbox" name="reason_stop[]" value="Trabaho"> Trabaho
+    <input type="checkbox" name="reason_stop[]" value="Pamilya"> Pamilya
+    <input type="checkbox" name="reason_stop[]" value="Iba pa"> Iba pa
+  </div>
+
+  <label>Uri ng Trabaho:</label>
+  <div>
+    <input type="radio" name="job_type" value="Private"> Private
+    <input type="radio" name="job_type" value="Government"> Government
+    <input type="radio" name="job_type" value="Self-employed"> Self-employed
+  </div>
+
+  <label>Pangalan ng Pinagtatrabahuhan:</label>
+  <input type="text" name="employer_name">
+
+  <label>Status:</label>
+  <div>
+    <input type="radio" name="employment_status" value="Contractual"> Contractual
+    <input type="radio" name="employment_status" value="Regular"> Regular/Permanent
+  </div>
+
+  <label>Lugar ng trabaho:</label>
+  <div>
+    <input type="radio" name="work_location" value="Luisiana"> Luisiana
+    <input type="radio" name="work_location" value="Ibang Bayan"> Ibang bayan:
+    <input type="text" name="other_town">
+  </div>
+
+  <label>Average na kita kada buwan:</label>
+  <input type="number" name="monthly_income" placeholder="Ex: 15457">
+
+  <label>Kung Under-employed, bakit?</label>
+  <div>
+    <input type="checkbox" name="under_employed_reason[]" value="Mababa ang sahod"> Mababa ang sahod  
+    <input type="checkbox" name="under_employed_reason[]" value="Part-time lamang"> Part-time lamang  
+    <input type="checkbox" name="under_employed_reason[]" value="Hindi tugma"> Hindi tugma sa natapos/kasanayan  
+    <input type="checkbox" name="under_employed_reason[]" value="Iba pa"> Iba pa:
+    <input type="text" name="under_other">
+  </div>
+
+  <h3>For Unemployed (18–65 years old)</h3>
+  <div>
+    <input type="checkbox" name="unemployed_reason[]" value="Walang bakante"> Walang bakanteng trabaho  
+    <input type="checkbox" name="unemployed_reason[]" value="Kakulangan sa kakayahan"> Kakulangan sa kakayahan  
+    <input type="checkbox" name="unemployed_reason[]" value="Kakulangan sa credentials"> Kakulangan sa credentials  
+    <input type="checkbox" name="unemployed_reason[]" value="Hindi nakapagtapos"> Hindi nakapagtapos  
+    <input type="checkbox" name="unemployed_reason[]" value="May inaalagaang pamilya"> May inaalagaang anak/pamilya  
+    <input type="checkbox" name="unemployed_reason[]" value="Iba pa"> Iba pa:
+    <input type="text" name="unemployed_other">
+  </div>
+
+  <h3>Overseas Filipino Workers</h3>
+
+  <label>Status:</label>
+  <div>
+    <input type="radio" name="ofw_status" value="Current"> Kasalukuyang OFW  
+    <input type="radio" name="ofw_status" value="Former"> Dating OFW (nakauwi na)
+  </div>
+
+  <label>Bansa kung saan nagtrabaho:</label>
+  <input type="text" name="ofw_country">
+
+  <label>Uri ng trabaho sa abroad:</label>
+  <input type="text" name="ofw_job">
+
+  <label>Panahon ng kontrata / taon ng serbisyo:</label>
+  <input type="text" name="ofw_years">
+
+  <label>Balak mo pa bang bumalik sa abroad?</label>
+  <div>
+    <input type="radio" name="return_abroad" value="Oo"> Oo  
+    <input type="radio" name="return_abroad" value="Hindi"> Hindi
+  </div>
+
+  <label>Interesado ka bang makilahok sa local employment/livelihood program ng PESO?</label>
+  <div>
+    <input type="radio" name="peso_interest" value="Oo"> Oo  
+    <input type="radio" name="peso_interest" value="Hindi"> Hindi
+  </div>
+
+      <button type="submit" class="submit-btn">Submit Form</button>
+    </form>
+  </div>
+
+<script>
+  document.querySelector('.add-row').addEventListener('click', () => {
+    const tableBody = document.querySelector('.family-table tbody');
+    const newRow = tableBody.rows[0].cloneNode(true);
+    newRow.querySelectorAll('input').forEach(input => input.value = "");
+    tableBody.appendChild(newRow);
+  });
+</script>
+
+</body>
+</html>
+

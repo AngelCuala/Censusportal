@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ form.title }}</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f5f5;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 750px;
+            margin: 40px auto;
+            background: #ffffff;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            margin-bottom: 5px;
+            font-size: 28px;
+            font-weight: 700;
+        }
+
+        p {
+            color: #586BFF;;
+            margin-bottom: 20px;
+        }
+
+        .question-box {
+            background: #fafafa;
+            border-radius: 10px;
+            padding: 15px 20px;
+            margin-bottom: 20px;
+            border-left: 5px solid #4e73df;
+        }
+
+        label {
+            font-size: 17px;
+            font-weight: 600;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        input[type="text"],
+        textarea,
+        select {
+            width: 100%;
+            padding: 10px;
+            border-radius: 6px;
+            border: 1px solid #ddd;
+            font-size: 15px;
+        }
+
+        textarea {
+            height: 120px;
+            resize: vertical;
+        }
+
+        button {
+            background: #4e73df;
+            color: white;
+            padding: 12px 20px;
+            font-size: 16px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            display: block;
+            margin-top: 15px;
+        }
+
+        button:hover {
+            background: #354ecb;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h1>{{ form.title }}</h1>
+        <p>{{ form.description }}</p>
+
+        <form method="POST" action="{{ url_for('submit_form_db', form_id=form.id) }}">
+
+            {% for q in questions %}
+            <div class="question-box">
+                <label>{{ q.question_text }}</label>
+
+                <!-- Short Answer -->
+                {% if q.question_type == 'short' %}
+                    <input type="text" name="q{{ q.id }}" required>
+
+                <!-- Paragraph -->
+                {% elif q.question_type == 'paragraph' %}
+                    <textarea name="q{{ q.id }}" required></textarea>
+
+                <!-- Multiple Choice -->
+                {% elif q.question_type == 'multiple' %}
+                    {% for opt in q.options %}
+                        <div>
+                            <input type="radio" name="q{{ q.id }}" value="{{ opt.option_text }}" required>
+                            <span>{{ opt.option_text }}</span>
+                        </div>
+                    {% endfor %}
+
+                <!-- Checkbox -->
+                {% elif q.question_type == 'checkbox' %}
+                    {% for opt in q.options %}
+                        <div>
+                            <input type="checkbox" name="q{{ q.id }}[]" value="{{ opt.option_text }}">
+                            <span>{{ opt.option_text }}</span>
+                        </div>
+                    {% endfor %}
+
+                <!-- Dropdown -->
+                {% elif q.question_type == 'dropdown' %}
+                    <select name="q{{ q.id }}" required>
+                        <option value="">Select an option</option>
+                        {% for opt in q.options %}
+                            <option value="{{ opt.option_text }}">{{ opt.option_text }}</option>
+                        {% endfor %}
+                    </select>
+                {% endif %}
+            </div>
+            {% endfor %}
+
+            <button type="submit">Submit</button>
+        </form>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Add Account</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style_dashboard.css') }}">
+  <script>
+    // ✅ Function to confirm and redirect to Teams page
+    function confirmAdd() {
+      if (confirm("Are you sure you want to add this Account?")) {
+        alert("Account added successfully!");
+        // ✅ Redirects back to Teams page after alert
+        window.location.href = "{{ url_for('teams') }}";
+      }
+    }
+  </script>
+</head>
+<body>
+  <div class="dashboard-container">
+    <aside class="sidebar">
+      <img src="{{ url_for('static', filename='logo.png') }}" class="side-logo" alt="Logo">
+      <h3>Census Portal</h3>
+      <a href="{{ url_for('dashboard_admin') }}">Dashboard</a>
+      <a href="{{ url_for('teams') }}" class="active">Teams</a>
+      <a href="{{ url_for('form_builder') }}">Form Builder</a>
+      <a href="{{ url_for('user_list') }}" class="active">User List</a>
+      <a href="{{ url_for('logout') }}" class="logout">Log Out</a>
+    </aside>
+
+    <main class="main-content">
+      <h2>Account Management</h2>
+      <p>Add Account to the System</p>
+
+      <div class="form-card">
+        <form>
+          <label>First Name</label>
+          <input type="text" required>
+
+          <label>Middle Name</label>
+          <input type="text">
+
+          <label>Last Name</label>
+          <input type="text" required>
+
+          <label>Email</label>
+          <input type="email" required>
+
+          <label>Position</label>
+          <input type="text">
+
+          <!-- ✅ Calls confirmAdd(), which confirms, alerts, and redirects -->
+          <button type="button" class="add-btn" onclick="confirmAdd()">Add Account</button>
+        </form>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

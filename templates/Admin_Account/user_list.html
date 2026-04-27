@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User List | Census Portal</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='sidebar.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='Admin/user_list.css') }}">
+</head>
+<body class="users-page">
+  <div class="container">
+
+    <!-- Sidebar -->
+    {% include 'sidebar.html' %}
+
+    <!-- Main content -->
+    <div class="main">
+
+      <!-- Top bar -->
+      <header class="topbar">
+        <h1>User Management</h1>
+        <div class="profile-mini">
+          <div class="avatar-sm">A</div>
+          <span>Admin User</span>
+        </div>
+      </header>
+
+      <!-- Main content -->
+      <main class="main-content">
+
+        <!-- Header -->
+        <div class="header">
+          <h2>User Accounts</h2>
+          <a href="{{ url_for('pending_users') }}" class="add-user-btn">Pending Accounts</a>
+        </div>
+
+        <!-- Search -->
+        <div class="search-bar">
+          <input type="text" placeholder="Search users by name or email..." />
+        </div>
+
+        <!-- Users Table -->
+        <div class="table-container">
+          <div class="table-header">
+            <span>User</span>
+            <span>Role</span>
+            <span>Team</span>
+            <span>Status</span>
+            <span>Joined</span>
+            <span>Actions</span>
+          </div>
+
+{% for user in users %}
+<div class="table-row">
+  <span>
+    <p class="name">{{ user.first_name }} {{ user.last_name }}</p>
+    <p class="email">{{ user.email }}</p>
+  </span>
+
+  <span>
+    <span class="role-badge {{ user.role }}">{{ user.role|capitalize }}</span>
+  </span>
+
+  <span>
+    {% if user.team_name %}
+      {{ user.team_name }}
+    {% else %}
+      No Team
+    {% endif %}
+  </span>
+
+  <span>
+    <span class="status {{ user.status }}">{{ user.status|capitalize }}</span>
+  </span>
+
+<span>
+  {% if user.created_at %}
+    {{ user.created_at.strftime('%Y-%m-%d') }}
+  {% else %}
+    N/A
+  {% endif %}
+</span>
+
+
+  <span class="actions">
+    <form action="{{ url_for('delete_user', user_id=user.id) }}" method="POST"
+          onsubmit="return confirm('Move this user to Trash Bin?');">
+      <button class="remove-btn">Remove</button>
+    </form>
+  </span>
+</div>
+{% endfor %}
+
+
+        </div>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

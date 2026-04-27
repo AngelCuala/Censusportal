@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Staff Home</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='Staff/dashboard_staff.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='sidebar.css') }}">
+  <link href="https://cdn.jsdelivr.net/npm/lucide/dist/lucide.min.css" rel="stylesheet">
+</head>
+<body>
+<body class="form-builder-page">
+  <div class="dashboard-container">
+  <div class="layout">
+    <!-- SIDEBAR (unchanged) -->
+    {% include 'sidebar_staff.html' %}
+
+    <!-- MAIN CONTENT FIXED -->
+    <div class="main-content-area">
+      <header class="topbar">
+        <h1>Home</h1>
+        <div class="profile-mini">
+    <div class="avatar-sm" onclick="openProfile()" style="cursor:pointer;">
+        {{ user.first_name[0] | upper }}
+    </div>
+    <span class="profile-name" style="cursor: pointer;" onclick="openProfile()">
+        {{ user.first_name }} {{ user.last_name }}
+    </span>
+</div>
+
+      </header>
+
+      <div class="card welcome">
+        <h2>Welcome Back!</h2>
+        <p>Here's an overview of your recent activity and statistics.</p>
+      </div>
+
+      <div class="grid stats-grid">
+        <div class="card stat">
+          <div class="stat-info">
+            <p>Team Members</p>
+            <p class="stat-value">{{ team_count }}</p>
+          </div>
+          <div class="stat-icon purple"><i data-feather="users"></i></div>
+        </div>
+
+        <div class="card stat">
+          <div class="stat-info">
+            <p>Submitted Forms</p>
+            <p class="stat-value">{{ completed_count }}</p>
+          </div>
+          <div class="stat-icon green"><i data-feather="check-circle"></i></div>
+        </div>
+      </div>
+
+      <div class="card recent-activity">
+        <div class="card-header"><h3>Recent Activity</h3></div>
+
+            <div class="activity-list">
+  {% for a in recent_logs %}
+  <div class="activity-item">
+    <div class="activity-info">
+      <p>{{ a.action }}</p>
+      <p class="activity-form">{{ a.details }}</p>
+    </div>
+    <span class="activity-time">{{ a.timestamp }}</span>
+  </div>
+  {% endfor %}
+</div>
+
+      </div>
+    </div>
+
+    </div><!-- end main-content-area -->
+
+  </div><!-- end dashboard-container -->
+</body>
+
+
+  <script src="https://cdn.jsdelivr.net/npm/lucide/dist/lucide.min.js"></script>
+  <script>
+    lucide.replace()
+  </script>
+
+  <!-- PROFILE MODAL -->
+<div id="profileModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background: rgba(0,0,0,0.5); justify-content:center; align-items:center; z-index:9999;">
+  <div style="background:white; padding:15px 20px; border-radius:12px; width:400px; max-width:90%; max-height:90vh; overflow-y:auto; position:relative; display:flex; flex-direction:column; gap:12px;">
+
+    <!-- Close Button -->
+    <span class="close-btn" style="position:absolute; top:10px; right:15px; cursor:pointer; font-size:18px;">&times;</span>
+
+    <!-- Profile Header -->
+    <h2 style="margin:0; font-size:1.4rem;">{{ user.first_name }} {{ user.last_name }}</h2>
+    <span class="role-badge {{ session['role'] }}-role" style="display:inline-block; font-weight:600; margin-bottom:10px;">
+      {{ session['role'] | capitalize }}
+    </span>
+
+    <!-- Profile Information -->
+    <h3 style="margin:0; font-size:1.2rem; border-bottom:1px solid #e0e0e0; padding-bottom:5px;">Profile Information</h3>
+
+    <div style="display:flex; flex-direction:column; gap:6px;">
+      <label class="label" style="font-weight:500; font-size:0.9rem;">Full Name</label>
+      <input type="text" class="input" value="{{ user.first_name }} {{ user.middle_name }} {{ user.last_name }}" disabled style="width:100%; padding:6px; font-size:0.9rem; border-radius:4px; border:1px solid #ccc;">
+
+      <label class="label" style="font-weight:500; font-size:0.9rem;">Email Address</label>
+      <input type="text" class="input" value="{{ user.email }}" disabled style="width:100%; padding:6px; font-size:0.9rem; border-radius:4px; border:1px solid #ccc;">
+
+      <label class="label" style="font-weight:500; font-size:0.9rem;">Role</label>
+      <input type="text" class="input" value="{{ session['role'] | capitalize }}" disabled style="width:100%; padding:6px; font-size:0.9rem; border-radius:4px; border:1px solid #ccc;">
+
+      <label class="label" style="font-weight:500; font-size:0.9rem;">User ID</label>
+      <input type="text" class="input" value="{{ user.id }}" disabled style="width:100%; padding:6px; font-size:0.9rem; border-radius:4px; border:1px solid #ccc;">
+    </div>
+
+    <!-- Account Stats -->
+    <div style="margin-top:10px;">
+      <h3 style="font-size:1.1rem; margin-bottom:5px;">Account Statistics</h3>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <div style="flex:1; min-width:120px; background:#f4f4f4; padding:8px; border-radius:5px; text-align:center;">
+          <p class="stat-label" style="font-size:0.8rem; margin:0;">Member Since</p>
+          <p class="stat-value" style="margin:0; font-weight:600;">{{ user.created_at.strftime('%b %d, %Y') }}</p>
+        </div>
+        <div style="flex:1; min-width:120px; background:#f4f4f4; padding:8px; border-radius:5px; text-align:center;">
+          <p class="stat-label" style="font-size:0.8rem; margin:0;">Last Login</p>
+          <p class="stat-value" style="margin:0; font-weight:600;">{{ user.last_login.strftime('%b %d, %Y %H:%M') if user.last_login else 'N/A' }}</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- PROFILE MODAL SCRIPT -->
+<script>
+const modal = document.getElementById("profileModal");
+const closeBtn = modal.querySelector(".close-btn");
+
+function openProfile() {
+  modal.style.display = "flex";  
+  document.body.style.overflow = "hidden";
+}
+
+function closeProfile() {
+  modal.style.display = "none";  
+  document.body.style.overflow = "auto";
+}
+
+closeBtn.addEventListener("click", closeProfile);
+modal.addEventListener("click", (e) => {
+  if (e.target === modal) closeProfile();
+});
+</script>
+
+  
+</body>
+</html>

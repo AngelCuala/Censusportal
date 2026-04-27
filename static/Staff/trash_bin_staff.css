@@ -1,0 +1,120 @@
+/* Main Layout */
+.content-area {
+    padding: 30px;
+}
+
+.header-section h2 {
+    color: #1e293b;
+    font-size: 28px;
+    margin-bottom: 5px;
+}
+
+.header-section p {
+    color: #64748b;
+    margin-bottom: 25px;
+}
+
+.forms-list {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+    .deleted-box {
+      background: #f8d7da;
+      border-left: 5px solid #dc3545;
+      padding: 15px;
+      margin-bottom: 20px;
+      border-radius: 8px;
+    }
+.deleted-box:hover {
+    background: #f5c2c7;          /* Slightly darker on hover */
+    transition: 0.2s;             /* Smooth hover effect */
+}
+
+.deleted-box h3 {
+    margin: 0;
+    color: #721c24;
+    font-size: 20px;
+}
+
+.deleted-box p {
+    margin: 0;
+    color: #721c24;
+    font-size: 14px;
+}
+
+
+/* Card */
+.form-card {
+    background: white;
+    padding: 20px;
+    display: flex;
+    gap: 20px;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+}
+
+.icon-box {
+    width: 48px;
+    height: 48px;
+    background: #dbeafe;
+    border-radius: 10px;
+    font-size: 24px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #2563eb;
+}
+
+.form-info h3 {
+    color: #0f172a;
+    margin-bottom: 4px;
+}
+
+.form-info p {
+    color: #475569;
+}
+
+.deleted-date {
+    color: #94a3b8;
+    margin-top: 10px;
+}
+
+/* Buttons */
+.restore-btn {
+    margin-top: 12px;
+    padding: 8px 16px;
+    background: #0f172a;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.restore-btn:hover {
+    background: #1e293b;
+}
+
+/* Empty State */
+.empty-box {
+    background: white;
+    padding: 50px;
+    text-align: center;
+    border-radius: 16px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+}
+
+.trash-icon {
+    font-size: 48px;
+    color: #cbd5e1;
+    margin-bottom: 10px;
+}
+
+.empty-box p {
+    color: #475569;
+    font-size: 18px;
+}

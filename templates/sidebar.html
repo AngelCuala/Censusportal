@@ -1,0 +1,48 @@
+<aside class="sidebar">
+    <h2 class="logo">CMS</h2>
+
+    <div class="user-block">
+        <div class="avatar">{{ user.first_name[0] | upper }}</div>
+        <div>
+            <p class="user-name">{{ user.first_name }} {{ user.last_name }}</p>
+            <span class="badge staff">{{ session['role'] | capitalize }}</span>
+        </div>
+    </div>
+
+    <nav class="nav">
+        <a href="{{ url_for('dashboard_admin') }}"
+           class="nav-item {% if request.endpoint == 'dashboard' %}active{% endif %}">
+            Dashboard
+        </a>
+
+        <a href="{{ url_for('teams') }}"
+           class="nav-item {% if request.endpoint == 'teams' %}active{% endif %}">
+            Teams
+        </a>
+
+        <a href="{{ url_for('admin_forms') }}"
+           class="nav-item {% if request.endpoint == 'form_builder' %}active{% endif %}">
+            Census Form
+        </a>
+
+        <a href="{{ url_for('view_respondents_admin') }}"
+           class="nav-item {% if request.endpoint == 'view_respondents_admin' %}active{% endif %}">
+            View Respondents
+        </a>
+
+        <a href="{{ url_for('user_list') }}"
+           class="nav-item {% if request.endpoint == 'user_list' %}active{% endif %}">
+            User List
+        </a>
+
+        <a href="{{ url_for('admin_trash') }}"
+           class="nav-item {% if request.endpoint == 'admin_trash' %}active{% endif %}">
+            Trash Bin
+        </a>
+    </nav>
+
+    <a href="{{ url_for('logout') }}" class="logout"
+        class="nav-item {% if request.endpoint == 'trash_bin_staff' %}active{% endif %}">
+        Logout
+    </a>
+</aside>

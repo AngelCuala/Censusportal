@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Respondents | Census Portal</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='Staff/view_respondents.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='sidebar.css') }}">
+</head>
+<body class="forms-page">
+
+<div class="dashboard-container">
+    {% include 'sidebar_staff.html' %}
+    <main class="main-content-area">
+        <div class="page-header">
+            <h2>Respondents List</h2>
+            <p>View and manage all collected respondent information</p>
+        </div>
+
+        <!-- Filters -->
+        <div class="filters">
+            <div class="barangay-filter">
+                <label for="barangaySelect">Filter by Barangay:</label>
+                <select id="barangaySelect">
+                    <option value="all">All Barangays</option>
+    <option value="Barangay Zone I">Barangay Zone I</option>
+    <option value="Barangay Zone II">Barangay Zone II</option>
+    <option value="Barangay Zone III">Barangay Zone III</option>
+    <option value="Barangay Zone IV">Barangay Zone IV</option>
+    <option value="Barangay Zone V">Barangay Zone V</option>
+    <option value="Barangay Zone VI">Barangay Zone VI</option>
+    <option value="Barangay Zone VII">Barangay Zone VII</option>
+    <option value="Barangay Zone VIII">Barangay Zone VIII</option>
+    <option value="De La Paz">De La Paz</option>
+    <option value="San Antonio">San Antonio</option>
+    <option value="San Buenaventura">San Buenaventura</option>
+    <option value="San Diego">San Diego</option>
+    <option value="San Isidro">San Isidro</option>
+    <option value="San Jose">San Jose</option>
+    <option value="San Juan">San Juan</option>
+    <option value="San Luis">San Luis</option>
+    <option value="San Pablo">San Pablo</option>
+    <option value="San Pedro">San Pedro</option>
+    <option value="San Rafael">San Rafael</option>
+    <option value="San Roque">San Roque</option>
+    <option value="San Salvador">San Salvador</option>
+    <option value="Santo Domingo">Santo Domingo</option>
+    <option value="Santo Tomas">Santo Tomas</option>
+  </select>
+            </div>
+
+            <div class="search-container">
+                <label for="searchInput">Search by Name:</label>
+                <input type="text" id="searchInput" placeholder="Enter name...">
+            </div>
+        </div>
+
+        <!-- Tabs -->
+        <div class="tabs">
+            <div class="tab-button active" data-tab="general">General Info</div>
+            <div class="tab-button" data-tab="employment">Employment Info</div>
+            <div class="tab-button" data-tab="youth">Youth Info</div>
+            <div class="tab-button" data-tab="youth_org">Youth Member Org</div>
+            <div class="tab-button" data-tab="children">Children Info</div>
+        </div>
+
+        <div class="respondents-list">
+            {% for r in respondents %}
+            <div class="respondent-card" data-barangay="{{ r.barangay }}" data-name="{{ r.last_name }} {{ r.first_name }}">
+                <div class="respondent-header" onclick="toggleDetails(this)">
+                    <strong>{{ r.last_name }} {{ r.first_name }}</strong> — {{ r.barangay }}
+                    <span class="toggle-arrow">▼</span>
+                </div>
+                <div class="respondent-details">
+                    <!-- General Info -->
+                    <div class="tab-content general">
+                        <h4>General Info</h4>
+                        <ul>
+                            <li>DOB: {{ r.dob }}</li>
+                            <li>Age: {{ r.age }}</li>
+                            <li>Sex: {{ r.sex }}</li>
+                            <li>Address: {{ r.house_no }} {{ r.street_name }}, {{ r.barangay }}</li>
+                            <li>Religion: {{ r.religion }} {% if r.other_religion %}({{ r.other_religion }}){% endif %}</li>
+                            <li>Contact: {{ r.contact_no }}</li>
+                            <li>Interviewed by: {{ r.interviewed_by_name }} ({{ r.interviewed_by_position }})</li>
+                        </ul>
+                    </div>
+
+                    <!-- Employment Info -->
+                    <div class="tab-content employment">
+                        {% if r.get('employment') %}
+                        <h4>Employment Info</h4>
+                        <ul>
+                            <li>Status: {{ r.employment.employment_status }}</li>
+                            <li>Occupation: {{ r.employment.occupation }}</li>
+                            <li>Employer: {{ r.employment.employer }}</li>
+                            <li>Monthly Income: {{ r.employment.monthly_income }}</li>
+                        </ul>
+                        {% endif %}
+                    </div>
+
+                    <!-- Youth Info -->
+                    <div class="tab-content youth">
+                        {% if r.get('youth') %}
+                        <h4>Youth Info</h4>
+                        <ul>
+                            <li>Educational Attainment: {{ r.youth.educational_attainment }}</li>
+                            <li>School Name: {{ r.youth.school_name }}</li>
+                            <li>Year Level: {{ r.youth.year_level }}</li>
+                            <li>Interests: {{ r.youth.interests }}</li>
+                            <li>Skills: {{ r.youth.skills }}</li>
+                        </ul>
+                        {% endif %}
+                    </div>
+
+                    <!-- Youth Org -->
+                    <div class="tab-content youth_org">
+                        {% if r.get('youth_org') and r.youth_org.is_member == 'Yes' %}
+                        <h4>Youth Organization</h4>
+                        <ul>
+                            <li>Organization: {{ r.youth_org.organization_name }}</li>
+                            <li>Position: {{ r.youth_org.position }}</li>
+                            <li>Years of Membership: {{ r.youth_org.years_of_membership }}</li>
+                        </ul>
+                        {% endif %}
+                    </div>
+
+                    <!-- Children Info -->
+                    <div class="tab-content children">
+                        {% if r.get('children') and r.children.has_children == 'Yes' %}
+                        <h4>Children Info</h4>
+                        <ul>
+                            <li>Number of Children: {{ r.children.number_of_children }}</li>
+                            <li>Ages: {{ r.children.children_ages }}</li>
+                            <li>Schooling Status: {{ r.children.schooling_status }}</li>
+                        </ul>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </main>
+</div>
+
+<script>
+// Toggle respondent details
+function toggleDetails(header) {
+    const details = header.nextElementSibling;
+    details.style.display = details.style.display === 'block' ? 'none' : 'block';
+    const arrow = header.querySelector('.toggle-arrow');
+    arrow.textContent = arrow.textContent === '▼' ? '▲' : '▼';
+}
+
+// Tab switching
+const tabButtons = document.querySelectorAll('.tab-button');
+tabButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+        tabButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        const tab = btn.dataset.tab;
+        document.querySelectorAll('.tab-content').forEach(tc => {
+            if (tc.classList.contains(tab)) {
+                tc.style.display = 'block';
+            } else {
+                tc.style.display = 'none';
+            }
+        });
+    });
+});
+
+// Filter by search & barangay
+const searchInput = document.getElementById('searchInput');
+const barangaySelect = document.getElementById('barangaySelect');
+
+function filterRespondents() {
+    const query = searchInput.value.toLowerCase();
+    const brgy = barangaySelect.value;
+    document.querySelectorAll('.respondent-card').forEach(card => {
+        const name = card.dataset.name.toLowerCase();
+        const cardBrgy = card.dataset.barangay;
+        card.style.display = (name.includes(query) && (brgy === 'all' || brgy === cardBrgy)) ? 'block' : 'none';
+    });
+}
+
+searchInput.addEventListener('input', filterRespondents);
+barangaySelect.addEventListener('change', filterRespondents);
+
+// Initialize first tab
+document.querySelectorAll('.tab-content').forEach(tc => {
+    if (!tc.classList.contains('general')) tc.style.display = 'none';
+});
+</script>
+
+<script>
+function toggleDetails(header) {
+  const details = header.nextElementSibling;
+  details.style.display = details.style.display === 'block' ? 'none' : 'block';
+  const arrow = header.querySelector('.toggle-arrow');
+  arrow.textContent = arrow.textContent === '▼' ? '▲' : '▼';
+}
+</script>
+
+</body>
+</html>
